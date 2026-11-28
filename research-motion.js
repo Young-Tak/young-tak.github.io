@@ -38,6 +38,7 @@
         node, from: Number(data.from), to: Number(data.to),
         draw: node.hasAttribute('data-draw'), appear: node.hasAttribute('data-appear'),
         shiftX: Number(data.shiftX || 0), shiftY: Number(data.shiftY || 0),
+        scaleFrom: Number(data.scaleFrom ?? 1),
         path: data.follow ? document.getElementById(data.follow) : null
       };
     });
@@ -73,9 +74,13 @@
         part.length ??= part.path.getTotalLength();
         const point = part.path.getPointAtLength(eased * part.length);
         node.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
-      } else if (part.shiftX || part.shiftY) {
+      } else if (part.shiftX || part.shiftY || part.scaleFrom !== 1) {
         const remaining = 1 - eased;
-        node.setAttribute('transform', 'translate(' + part.shiftX * remaining + ' ' + part.shiftY * remaining + ')');
+        let transform = 'translate(' + part.shiftX * remaining + ' ' + part.shiftY * remaining + ')';
+        if (part.scaleFrom !== 1) {
+          transform += ' scale(' + (1 + (part.scaleFrom - 1) * remaining) + ')';
+        }
+        node.setAttribute('transform', transform);
       }
     }
   }

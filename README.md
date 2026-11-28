@@ -55,9 +55,17 @@ story or viewing it with JavaScript disabled displays all eight articles in orde
 Photo credit for the archived `clinician-at-monitor.webp` asset:
 [César Badilla Miranda](https://unsplash.com/photos/a-man-in-scrubs-and-a-stethoscope-looking-at-a-monitor-0Fv4M2hSZJU) · [Unsplash License](https://unsplash.com/license).
 
-The gray-zone case illustration uses an NCI teaching mammogram. The original arrow
-is part of the source radiograph.
+The gray-zone case illustration uses an NCI teaching mammogram. Its magnified
+inset is a native-resolution crop of the same radiograph. The white arrow is
+part of the original.
 [National Cancer Institute, Visuals Online 2553, public domain](https://commons.wikimedia.org/wiki/File:Mammogram_showing_small_lesion.jpg).
+
+The brain MRI in the explainable AI slide is an axial slice of a T1-weighted scan.
+The reader and model markings are illustrative. Image credit: Gorgolewski KJ,
+Storkey A, Bastin ME, Whittle IR, Wardlaw JM and Pernet CR.
+[Original study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3641991/) ·
+[OpenNeuro ds000114 v1.0.2](https://openneuro.org/datasets/ds000114/versions/1.0.2) ·
+[Dataset license (CC0)](https://github.com/OpenNeuroDatasets/ds000114/blob/1.0.2/dataset_description.json).
 
 ## Private website analytics
 
