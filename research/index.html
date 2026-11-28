@@ -32,7 +32,7 @@
 <a href="https://scholar.google.co.kr/citations?user=4RyYKDAAAAAJ" rel="noopener noreferrer" target="_blank">Scholar</a>
 <a href="https://orcid.org/0000-0003-3604-6580" rel="noopener noreferrer" target="_blank">ORCID</a>
 <a href="https://www.linkedin.com/in/young-tak-kim/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-</div><a class="cv-link" href="../assets/Young_Tak_Kim_CV_2026.pdf?v=d914f0d37f" rel="noopener" target="_blank">Curriculum vitae <span>PDF</span></a></div></div>
+</div><a class="cv-link" href="../assets/Young_Tak_Kim_CV_2026.pdf?v=2edd7788c7" rel="noopener" target="_blank">Curriculum vitae <span>PDF</span></a></div></div>
 </div>
 </aside>
 <main id="main">
@@ -102,145 +102,128 @@
 <strong class="story-key">AI gives a score. <em>What happens next?</em></strong>
 <span class="story-detail">I developed the <a href="https://doi.org/10.1038/s41746-026-02450-7">Safety-Aware Receiver Operating Characteristic (SA-ROC)</a> framework to show which scores can help rule disease out or in, and which need a clinician’s review.</span></p></div>
 <figure class="story-art">
-<svg class="story-scene" data-scene="reliability" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-reliability-title story-reliability-desc" font-family="Roboto, Arial, sans-serif">
-  <title id="story-reliability-title">Three AI scores on the same clinical decision scale</title>
-  <desc id="story-reliability-desc">Three illustrative AI scores fall on a scale from zero to one. In this example, 0.12 is in the rule-out zone and 0.88 is in the rule-in zone. A blue marker follows 0.54 into the shaded gray zone, where a clinician reviews the case.</desc>
+<svg class="story-scene" data-scene="reliability" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-reliability-title story-reliability-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="story-reliability-title">Three AI scores on one clinical decision scale</title>
+  <desc id="story-reliability-desc">The example scores 0.12, 0.54, and 0.88 appear above a ruler from zero to one. The low score is in the rule-out range and the high score is in the rule-in range. A blue marker lands at 0.54 in the shaded gray zone, which calls for clinician review. The boundaries are illustrative.</desc>
   <defs>
-    <linearGradient id="score-scale-paper" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#fafcfe"/><stop offset="1" stop-color="#d9e4ed"/>
-    </linearGradient>
-    <linearGradient id="score-scale-lacquer" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#e7efff"/><stop offset="1" stop-color="#abc6f7"/>
-    </linearGradient>
-    <pattern id="score-scale-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
-      <path d="M0 0V6" stroke="#496b9a" stroke-width="1.5" opacity=".23"/>
+    <pattern id="score-ruler-minor-ticks" x="25" y="134" width="9" height="43" patternUnits="userSpaceOnUse">
+      <path d="M.7 43v-8" fill="none" stroke="#8498ad" stroke-width="1.1"/>
     </pattern>
-    <pattern id="score-scale-minors" width="9" height="10" x="16" y="170" patternUnits="userSpaceOnUse">
-      <path d="m1 10 2.5-5.3" stroke="#456079" stroke-width=".9"/>
-    </pattern>
-    <filter id="score-paper-shadow" x="0" y="180" width="490" height="29" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="3.4"/>
-    </filter>
   </defs>
 
-  <!-- A single scored surface; the 45-unit intervals mark tenths. -->
-  <g stroke-linejoin="round">
-    <path d="M27 194h438l14-25-11 29H27Z" fill="#56728d" opacity=".19" filter="url(#score-paper-shadow)"/>
-    <path d="M16 180l17-36h450l-17 36Z" fill="url(#score-scale-paper)" stroke="#8094a9" stroke-width="1.3"/>
-    <path d="m151 180 17-36h189l-17 36Z" fill="url(#score-scale-lacquer)"/>
-    <path d="m151 180 17-36h189l-17 36Z" fill="url(#score-scale-hatch)"/>
-    <path d="m151 180 17-36m172 36 17-36" stroke="#5978a2" stroke-width="1.3"/>
-    <path d="m33.5 145 449 0M16.5 179.5h449" fill="none" stroke="#fff" stroke-width="1.2" opacity=".86"/>
-    <path d="M16 180h450v13H16Z" fill="#e4ebf1"/>
-    <path d="M151 180h189v13H151Z" fill="#88a9de"/>
-    <path d="m466 180 17-36v13l-17 36Z" fill="#c1cedb" stroke="#8094a9" stroke-width="1.1"/>
-    <path d="M16 180h450v13H16Z" fill="none" stroke="#7f93a7" stroke-width="1.1"/>
-    <path d="m16 180 4.72-10h450L466 180Z" fill="url(#score-scale-minors)"/>
-    <path d="m61 180 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12m39.3 12 5.7-12" fill="none" stroke="#516b85" stroke-width="1.3"/>
+  <text x="17" y="28" fill="#152f50" font-size="20" font-weight="600">Example AI scores</text>
+  <path d="M17 43H483" fill="none" stroke="#dce6f1"/>
+
+  <!-- The scale spans 450 units; each fine division is 0.02. -->
+  <g>
+    <path d="M25 134H475V177H25Z" fill="#f5f8fb"/>
+    <path d="M160 134H349V177H160Z" fill="#e4eeff"/>
+    <path d="M25 134H475M25 177H475" fill="none" stroke="#849bb0" stroke-width="1.4"/>
+    <path d="M160 134H349" fill="none" stroke="#9cb8de" stroke-width="1.4"/>
+    <rect x="25" y="134" width="450" height="43" fill="url(#score-ruler-minor-ticks)"/>
+    <path d="M25 134v43m45-16v16m45-16v16m45-16v16m45-16v16m45-22v22m45-16v16m45-16v16m45-16v16m45-16v16m45-43v43" fill="none" stroke="#506a84" stroke-width="1.7"/>
+    <path d="M160 134V177m189-43v43" fill="none" stroke="#a4b8cf" stroke-width="1.3"/>
   </g>
-  <g text-anchor="middle" fill="#526b83" font-size="19" font-weight="450">
-    <text x="17" y="217">0</text><text x="466" y="217">1</text>
+  <g fill="#50677e" font-size="18" text-anchor="middle">
+    <text x="25" y="202">0</text>
+    <text x="250" y="202">0.5</text>
+    <text x="475" y="202">1</text>
   </g>
 
-  <g text-anchor="middle" fill="#496174" font-size="24" font-weight="450">
-    <text x="87" y="116" data-appear="" data-from=".02" data-to=".26">0.12</text>
-    <text x="429" y="116" data-appear="" data-from=".09" data-to=".33">0.88</text>
+  <g text-anchor="middle" font-size="26" font-weight="500" fill="#40596f">
+    <text x="79" y="107" data-appear="" data-from=".01" data-to=".25">0.12</text>
+    <text x="421" y="107" data-appear="" data-from=".08" data-to=".30">0.88</text>
   </g>
-  <g fill="none" stroke="#758ba0" stroke-width="1.5" stroke-linecap="round">
-    <path d="M87 125v19l-17 36" pathLength="1" data-draw="" data-from=".13" data-to=".43"/>
-    <path d="M429 125v19l-17 36" pathLength="1" data-draw="" data-from=".20" data-to=".50"/>
+  <g fill="none" stroke="#8498ad" stroke-width="1.6">
+    <path d="M79 117V151" pathLength="1" data-draw="" data-from=".10" data-to=".35"/>
+    <path d="M421 117V151" pathLength="1" data-draw="" data-from=".16" data-to=".41"/>
   </g>
-  <g data-appear="" data-from=".03" data-to=".29" text-anchor="middle">
-    <text x="276" y="24" fill="#425d76" font-size="22" font-weight="480">Example AI scores</text>
-    <text x="276" y="97" fill="#122e51" font-size="68" font-weight="520" letter-spacing="-3.5">0.54</text>
-  </g>
-  <path d="M276 112V144" fill="none" stroke="#2a59af" stroke-width="2" data-draw="" pathLength="1" data-from=".26" data-to=".54"/>
-  <circle cx="276" cy="144" r="3.6" fill="#1749a7" data-appear="" data-shift-y="-32" data-from=".26" data-to=".54"/>
-  <g data-appear="" data-from=".40" data-to=".66">
-    <path d="m276 143.5-17 36.5v13" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
-    <path d="m276 143.5-17 36.5v13" fill="none" stroke="#184db1" stroke-width="4.4" stroke-linejoin="round" pathLength="1" data-draw="" data-from=".48" data-to=".78"/>
-    <circle cx="276" cy="144" r="4.2" fill="#1749a7" stroke="#fff" stroke-width="1.4"/>
+  <g fill="#fff" stroke="#58738f" stroke-width="2">
+    <circle cx="79" cy="151" r="4" data-appear="" data-from=".24" data-to=".45"/>
+    <circle cx="421" cy="151" r="4" data-appear="" data-from=".30" data-to=".51"/>
   </g>
 
-  <g fill="none" stroke-linecap="round">
-    <path d="M24 230h119m205 0h110" stroke="#bfccd7" stroke-width="1.5"/>
-    <path d="M156 230h179" stroke="#d9e3f6" stroke-width="2.2"/>
-    <path d="M156 230h179" stroke="#2b59aa" stroke-width="2.2" data-draw="" pathLength="1" data-from=".56" data-to=".84"/>
+  <text x="268" y="105" text-anchor="middle" fill="#175aca" font-size="35" font-weight="580" data-appear="" data-from=".16" data-to=".40">0.54</text>
+  <path d="M268 116V151" fill="none" stroke="#175aca" stroke-width="2.4" pathLength="1" data-draw="" data-from=".31" data-to=".64"/>
+  <g data-appear="" data-shift-y="-35" data-from=".31" data-to=".64">
+    <circle cx="268" cy="151" r="7" fill="#fff" stroke="#175aca" stroke-width="2.4"/>
+    <circle cx="268" cy="151" r="2.8" fill="#175aca"/>
   </g>
-  <g text-anchor="middle" fill="#354c61" font-size="23" font-weight="540">
-    <text x="84" y="263">Rule out</text>
-    <text x="403" y="263">Rule in</text>
+
+  <g fill="none" stroke="#bdccdb" stroke-width="1.6">
+    <path d="M25 220v6h131v-6m197 0v6h122v-6"/>
+    <path d="M163 220v6h183v-6" stroke="#c9d9f2"/>
   </g>
-  <g text-anchor="middle" data-appear="" data-from=".60" data-to=".90">
-    <text x="246" y="263" fill="#1a4b9b" font-size="24" font-weight="610">Gray zone</text>
-    <text x="246" y="293" fill="#385a83" font-size="20" font-weight="470">Clinician review</text>
+  <path d="M163 220v6h183v-6" fill="none" stroke="#175aca" stroke-width="2.2" pathLength="1" data-draw="" data-from=".56" data-to=".85"/>
+  <g text-anchor="middle" fill="#152f50" font-size="22" font-weight="550">
+    <text x="90" y="260">Rule out</text>
+    <text x="414" y="260">Rule in</text>
+  </g>
+  <g text-anchor="middle" data-appear="" data-from=".63" data-to=".93">
+    <text x="255" y="260" fill="#175aca" font-size="22" font-weight="600">Gray zone</text>
+    <text x="255" y="288" fill="#405a73" font-size="19">Clinician review</text>
   </g>
 </svg>
-<figcaption class="story-caption">On this illustrative scale, 0.54 calls for a clinician’s review. I’m studying whether the same boundaries hold in a new patient population.</figcaption>
+<figcaption class="story-caption">On this illustrative scale, 0.54 calls for review. I plan to test whether the same boundaries hold in a different patient population.</figcaption>
 </figure>
 </article>
 <article class="story-panel">
 <h2 class="story-panel-title">Clinical AI safety</h2>
 <div class="story-text"><p class="story-kicker">Next study</p>
 <p class="story-line" data-scene="llm">
-<strong class="story-key">What can we learn from <em>gray-zone cases?</em></strong>
-<span class="story-detail">Our <a href="../#pub-01">mammography reader study</a> asked how breast imaging radiologists respond when AI signals “I don’t know.” I want to learn what a second look can teach clinicians to notice on their own, and test whether large language models can explain what evidence is missing.</span></p></div>
+<strong class="story-key">What can we learn <em>when clinicians and AI both struggle?</em></strong>
+<span class="story-detail">Our <a href="../#pub-01">mammography reader study</a> tested whether signaling uncertainty helped radiologists question AI advice. I want to review difficult cases with clinicians to find overlooked clues worth teaching and recurring model errors we can target in training.</span></p></div>
 <figure class="story-art">
-<svg class="story-scene" data-scene="llm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="gray-study-title gray-study-desc" font-family="Roboto, Arial, sans-serif" stroke-linejoin="round">
-  <title id="gray-study-title">A closer look at a gray-zone mammogram</title>
-  <desc id="gray-study-desc">A magnifying lens enlarges the marked area of a mammogram fivefold. The earlier exam is unavailable in this example. The reader asks whether the finding was there before. A language model could be tested on whether it requests the earlier image.</desc>
+<svg class="story-scene" data-scene="llm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="gray-review-title gray-review-desc" font-family="Roboto, Arial, sans-serif">
+  <title id="gray-review-title">When AI and a clinician are both unsure</title>
+  <desc id="gray-review-desc">In an illustrative gray-zone case, AI signals “I don’t know.” On an independent first read, the clinician wonders whether a finding is new. A magnifier lifts from the marked area of a teaching mammogram as the case is reviewed again.</desc>
   <defs>
-    <clipPath id="gray-study-film"><rect x="10" y="43" width="248" height="179"/></clipPath>
-    <clipPath id="gray-study-loupe"><circle cx="364" cy="132" r="77"/></clipPath>
-    <filter id="gray-study-window" color-interpolation-filters="sRGB">
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues="0 .115 .30 .54 .76 .90 .985"/>
-        <feFuncG type="table" tableValues="0 .115 .30 .54 .76 .90 .985"/>
-        <feFuncB type="table" tableValues="0 .115 .30 .54 .76 .90 .985"/>
-      </feComponentTransfer>
-    </filter>
+    <clipPath id="gray-review-film"><rect x="304" y="8" width="185" height="209" rx="2"/></clipPath>
+    <clipPath id="gray-review-disc"><circle cx="440" cy="162" r="52"/></clipPath>
   </defs>
 
-  <rect x="9" y="7" width="482" height="218" rx="3" fill="#080b0e"/>
-  <g clip-path="url(#gray-study-film)">
-    <image href="../assets/research/nci-mammogram-2553.webp" x="19" y="43" width="216" height="297.77" preserveAspectRatio="xMidYMid meet"/>
-  </g>
-  <g fill="#d8e2eb" font-size="17" font-weight="520">
-    <text x="21" y="31">Current mammogram</text>
-    <text x="302" y="31">5× magnification</text>
+  <g clip-path="url(#gray-review-film)">
+    <rect x="304" y="8" width="185" height="209" fill="#080b10"/>
+    <image href="../assets/research/nci-mammogram-2553.webp" x="305" y="8" width="151.63" height="209" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <g fill="none" stroke="#a0c5e0" stroke-width="1.25">
-    <path d="M49.96 60.76L335 61" pathLength="1" data-draw="" data-from=".10" data-to=".43"/>
-    <path d="M49.96 91.6L301 176" pathLength="1" data-draw="" data-from=".15" data-to=".50"/>
+  <g>
+    <text x="9" y="42" fill="#2d5995" font-size="20" font-weight="510">AI response</text>
+    <text x="7" y="105" fill="#12458f" font-size="47" font-weight="560" letter-spacing="-1.9">“I don’t know.”</text>
   </g>
-  <g fill="none" data-appear="" data-from=".01" data-to=".25">
-    <path d="M19.12 67.76v-7h7m16.84 0h7v7m0 16.84v7h-7m-16.84 0h-7v-7" stroke="#162c43" stroke-width="3.1"/>
-    <path d="M19.12 67.76v-7h7m16.84 0h7v7m0 16.84v7h-7m-16.84 0h-7v-7" stroke="#c6e6ff" stroke-width="1.55"/>
+  <g data-appear="" data-from=".12" data-to=".37">
+    <path d="M10 133h263" fill="none" stroke="#d4dfe9"/>
+    <text x="9" y="166" fill="#53687b" font-size="20" font-weight="460">Clinician’s first read</text>
+    <text x="8" y="204" fill="#243e54" font-size="30" font-weight="490" letter-spacing="-.6">Could this be new?</text>
   </g>
-  <g transform="translate(364 132)">
-    <g id="gray-study-lens-group" data-appear="" data-scale-from=".20026" data-shift-x="-329.46" data-shift-y="-55.82" data-from=".16" data-to=".67">
-      <g transform="translate(-364 -132)">
-        <circle cx="364" cy="132" r="80.5" fill="#0b1015" stroke="#678296" stroke-width="1.1"/>
-        <g clip-path="url(#gray-study-loupe)">
-          <image href="../assets/research/nci-mammogram-2553-detail.webp" x="287" y="55" width="154" height="154" filter="url(#gray-study-window)"/>
+
+  <g data-appear="" data-from=".30" data-to=".47" fill="none" stroke-linecap="square">
+    <path d="M305.1 26v-5.5h5.5m10.65 0h5.5V26m0 10.65v5.5h-5.5m-10.65 0h-5.5v-5.5" stroke="#10283b" stroke-width="3.2"/>
+    <path d="M305.1 26v-5.5h5.5m10.65 0h5.5V26m0 10.65v5.5h-5.5m-10.65 0h-5.5v-5.5" stroke="#bfddfa" stroke-width="1.45"/>
+  </g>
+  <g fill="none" stroke="#b9d3e9" stroke-width="1.15">
+    <path d="M326.75 20.5 464 115" pathLength="1" data-draw="" data-from=".37" data-to=".73"/>
+    <path d="M305.1 42.15 394 186" pathLength="1" data-draw="" data-from=".37" data-to=".73"/>
+  </g>
+  <g transform="translate(440 162)">
+    <g id="gray-study-lens-group" data-appear="" data-scale-from=".2081" data-shift-x="-124.08" data-shift-y="-130.68" data-from=".37" data-to=".76">
+      <g transform="translate(-440 -162)">
+        <circle cx="440" cy="162" r="54.5" fill="#12202c" stroke="#849db3" stroke-width="1"/>
+        <g clip-path="url(#gray-review-disc)">
+          <image href="../assets/research/nci-mammogram-2553-detail.webp" x="388" y="110" width="104" height="104"/>
         </g>
-        <circle cx="364" cy="132" r="77" fill="none" stroke="#dbe5eb"/>
+        <circle cx="440" cy="162" r="52" fill="none" stroke="#e0e9f1"/>
       </g>
     </g>
   </g>
 
-  <g data-appear="" data-from=".46" data-to=".77">
-    <g transform="translate(12 241)" fill="none" stroke="#546d82" stroke-width="1.55" stroke-linecap="round">
-      <path d="M1 8a9 9 0 1 1 .9 7M1 3v5h5m4-4v6l3.6 2"/>
-    </g>
-    <text x="40" y="256" fill="#4c6276" font-size="18" font-weight="490">Earlier exam unavailable</text>
-  </g>
-  <g data-appear="" data-from=".68" data-to=".97">
-    <text x="10" y="294" fill="#1a3550" font-size="29" font-weight="570">Was this finding present before?</text>
+  <path d="M9 233H490" fill="none" stroke="#b9cadb"/>
+  <g data-appear="" data-from=".64" data-to=".95">
+    <text x="9" y="261" fill="#53687b" font-size="19" font-weight="470">Independent case review</text>
+    <text x="8" y="297" fill="#19384f" font-size="29" font-weight="550" letter-spacing="-.6">Which clue could change this reading?</text>
   </g>
 </svg>
-<figcaption class="story-caption">An earlier image could change the reading. I want to test whether a language model can recognize that gap and ask for the comparison.</figcaption>
+<figcaption class="story-caption">I’ll test whether a large language model can ask for a missing comparison and explain how it would help a clinician decide whether a finding is new.</figcaption>
 </figure>
 </article>
 <article class="story-panel">
@@ -620,7 +603,7 @@
 <div class="story-footer"><div class="story-steps" role="group" aria-label="Research story steps"><button class="story-step" type="button" data-scene="evidence" title="From prediction to decision" aria-label="1 of 8. From prediction to decision"><span class="story-step-label" aria-hidden="true">Overview</span><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="judgment" title="Independent clinical judgment" aria-label="2 of 8. Independent clinical judgment"><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="reliability" title="How an AI score enters one of three zones" aria-label="3 of 8. How an AI score enters one of three zones"><span class="story-step-label" aria-hidden="true">Clinical safety</span><span class="story-step-fill" aria-hidden="true"></span></button>
-<button class="story-step" type="button" data-scene="llm" title="Learning from gray-zone cases" aria-label="4 of 8. Learning from gray-zone cases"><span class="story-step-fill" aria-hidden="true"></span></button>
+<button class="story-step" type="button" data-scene="llm" title="When clinicians and AI are both uncertain" aria-label="4 of 8. When clinicians and AI are both uncertain"><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="spectrum" title="From spectrum to barcode" aria-label="5 of 8. From spectrum to barcode"><span class="story-step-label" aria-hidden="true">Explainable AI</span><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="experiment" title="Comparing AI evidence with clinical judgment" aria-label="6 of 8. Comparing AI evidence with clinical judgment"><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="sources" title="Tracing a finding to its source" aria-label="7 of 8. Tracing a finding to its source"><span class="story-step-label" aria-hidden="true">Knowledge graphs</span><span class="story-step-fill" aria-hidden="true"></span></button>
