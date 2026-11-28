@@ -99,87 +99,81 @@
 <h2 class="story-panel-title">Clinical AI safety</h2>
 <div class="story-text"><p class="story-kicker">Current work</p>
 <p class="story-line" data-scene="reliability">
-<strong class="story-key">Where does a model become <em>reliable enough to act on?</em></strong>
-<span class="story-detail">I developed the <a href="https://doi.org/10.1038/s41746-026-02450-7">Safety-Aware Receiver Operating Characteristic (SA-ROC)</a> framework to distinguish rule-in, rule-out, and review zones. My next step is to test how those boundaries shift across patient cohorts.</span></p></div>
+<strong class="story-key">AI gives a score. <em>What happens next?</em></strong>
+<span class="story-detail">I developed the <a href="https://doi.org/10.1038/s41746-026-02450-7">Safety-Aware Receiver Operating Characteristic (SA-ROC)</a> framework to show which scores can help rule disease out or in, and which need a clinician’s review.</span></p></div>
 <figure class="story-art">
 <svg class="story-scene" data-scene="reliability" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-reliability-title story-reliability-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-  <title id="story-reliability-title">A clinical reliability target in two different cohorts</title>
-  <desc id="story-reliability-desc">Schematic rule-out, review, and rule-in zones share a score axis. Moving boundaries illustrate the proposed reassessment in a new cohort, not observed thresholds.</desc>
-  <defs>
-  <pattern id="plate-reliability-hatch" patternUnits="userSpaceOnUse" width="7" height="7"><rect width="7" height="7" fill="#f0f5fb"/><path d="M-1 1 1-1M0 7 7 0M6 8 8 6" stroke="#a9bed9" stroke-width="1"/></pattern>
-  </defs>
-  <text x="24" y="29" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">Reference cohort</text>
-  <rect x="24" y="51" width="145" height="31" fill="#adc8f0"/><rect x="169" y="51" width="157" height="31" fill="url(#plate-reliability-hatch)"/><rect x="326" y="51" width="152" height="31" fill="#3b6caa"/><path d="M24 82H478" fill="none" stroke="#152f50" stroke-width="1"/>
-  <path d="M169 47v39" fill="none" stroke="#152f50" stroke-width="2.2"/><path d="M164 43h10l-5 5Z" fill="#152f50"/><path d="M326 47v39" fill="none" stroke="#152f50" stroke-width="2.2"/><path d="M321 43h10l-5 5Z" fill="#152f50"/>
-  <text x="99" y="72" fill="#152f50" text-anchor="middle" font-size="15" font-weight="600">Rule out</text>
-  <text x="247" y="72" fill="#152f50" text-anchor="middle" font-size="15" font-weight="600">Review</text>
-  <text x="400" y="72" fill="#fff" text-anchor="middle" font-size="15" font-weight="600">Rule in</text>
-  <path d="M169 85 326 85 370 170 132 170Z" fill="#eff4fb"/>
-  <path d="M169 85v80m157-80v80" fill="none" stroke="#b5c8dd" stroke-width="1" stroke-dasharray="3 5"/>
-  <path d="M169 85 132 169m194-84 44 84" fill="none" stroke="#175aca" stroke-width="2.8" data-draw="" data-from="0.18" data-to="0.67" pathLength="1"/>
-  <text x="24" y="152" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">New cohort</text>
-  <rect x="24" y="174" width="108" height="31" fill="#adc8f0"/><rect x="132" y="174" width="238" height="31" fill="url(#plate-reliability-hatch)"/><rect x="370" y="174" width="108" height="31" fill="#3b6caa"/><path d="M24 205H478" fill="none" stroke="#152f50" stroke-width="1"/>
-  <g data-shift-x="37" data-shift-y="0" data-from="0.17" data-to="0.68">
-  <path d="M132 169v39" fill="none" stroke="#175aca" stroke-width="3"/><circle cx="132" cy="172" r="4" fill="#175aca"/>
+  <title id="story-reliability-title">From an AI score to a clinical decision</title>
+  <desc id="story-reliability-desc">An AI model produces an example score of 0.54. Three branches show the possible destinations. Low scores support ruling disease out, high scores support ruling it in, and the example score follows the middle branch to clinician review.</desc>
+  <g fill="none" stroke="#aabbd0" stroke-width="2">
+    <path d="M207 155V59Q207 51 215 51H266"/>
+    <path d="M207 155V251Q207 259 215 259H266"/>
+    <path d="m261 46 5 5-5 5m0 198 5 5-5 5"/>
   </g>
-  <g data-shift-x="-44" data-shift-y="0" data-from="0.17" data-to="0.68">
-  <path d="M370 169v39" fill="none" stroke="#175aca" stroke-width="3"/><circle cx="370" cy="172" r="4" fill="#175aca"/>
+  <g fill="#506377" font-size="20">
+    <text x="287" y="44">Low-score zone</text>
+    <text x="287" y="252">High-score zone</text>
   </g>
-  <path d="M26 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M41 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M56 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M71 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M86 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M101 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M116 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M131 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M146 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M161 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M176 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M191 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M206 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M221 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M236 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M251 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M266 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M281 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M296 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M311 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M326 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M341 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M356 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M371 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M386 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M401 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M416 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M431 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M446 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M461 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/><path d="M476 205v6" fill="none" stroke="#b5c8dd" stroke-width="1.4"/>
-  <path d="M24 235h452m-7-4 7 4-7 4" fill="none" stroke="#152f50" stroke-width="1.7"/>
-  <text x="24" y="260" fill="#4f6885" text-anchor="start" font-size="16" font-weight="450">Lower score</text>
-  <text x="478" y="260" fill="#4f6885" text-anchor="end" font-size="16" font-weight="450">Higher score</text>
-  <g data-appear="" data-from="0.66" data-to="0.9">
-  <text x="251" y="293" fill="#175aca" text-anchor="middle" font-size="18" font-weight="600">Reassess the review zone</text>
+  <g fill="#152f50" font-size="28" font-weight="600">
+    <text x="286" y="76">Rule out</text>
+    <text x="286" y="284">Rule in</text>
+  </g>
+
+  <rect x="8" y="28" width="142" height="48" rx="4" fill="#f4f7fb" stroke="#c4d1df"/>
+  <text x="79" y="59" text-anchor="middle" fill="#152f50" font-size="23" font-weight="560">AI model</text>
+  <path d="M79 77V102m-5-5 5 5 5-5" fill="none" stroke="#748aa1" stroke-width="2"/>
+  <g data-appear="" data-from="0" data-to=".23">
+    <rect x="8" y="111" width="142" height="95" rx="4" fill="#fff" stroke="#7795be" stroke-width="1.5"/>
+    <text x="24" y="135" fill="#506377" font-size="20">Output score</text>
+    <text x="22" y="190" fill="#152f50" font-size="46" font-weight="580">0.54</text>
+  </g>
+  <path d="M151 155H267" fill="none" stroke="#d5dfed" stroke-width="2"/>
+  <path id="clinical-score-route" d="M151 155H267" fill="none" stroke="#2454b6" stroke-width="3" pathLength="1" data-draw="" data-from=".24" data-to=".71"/>
+  <circle r="4.8" fill="#2454b6" data-follow="clinical-score-route" data-from=".24" data-to=".71" aria-hidden="true"/>
+  <g data-appear="" data-from=".59" data-to=".95">
+    <rect x="269" y="109" width="221" height="92" rx="4" fill="#edf3ff"/>
+    <path d="M270 111V199" fill="none" stroke="#2454b6" stroke-width="3"/>
+    <text x="287" y="146" fill="#355686" font-size="20">Gray zone</text>
+    <text x="286" y="177" fill="#17448e" font-size="26" font-weight="600">Clinician review</text>
   </g>
 </svg>
-<figcaption class="story-caption">The hatched review zone may shift when the same reliability target is applied to a new cohort.</figcaption></figure>
+<figcaption class="story-caption">Here, 0.54 falls in the gray zone. I’m studying whether the same boundaries hold for a different group of patients.</figcaption>
+</figure>
 </article>
 <article class="story-panel">
 <h2 class="story-panel-title">Clinical AI safety</h2>
 <div class="story-text"><p class="story-kicker">Next study</p>
 <p class="story-line" data-scene="llm">
-<strong class="story-key">A clinician and an AI can <em>agree on the same mistake.</em></strong>
-<span class="story-detail">Building on our <a href="../#pub-01">mammography reader study</a>, I plan to test how large language models communicate uncertainty and whether independent review reveals errors clinicians and AI miss together.</span></p></div>
+<strong class="story-key">What can we learn from <em>gray-zone cases?</em></strong>
+<span class="story-detail">Our <a href="../#pub-01">mammography reader study</a> asked how breast imaging radiologists respond when AI signals “I don’t know.” I want to learn what a second look can teach clinicians to notice on their own, and test whether large language models can explain what evidence is missing.</span></p></div>
 <figure class="story-art">
 <svg class="story-scene" data-scene="llm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-llm-title story-llm-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-  <title id="story-llm-title">Independent review of an agreed decision</title>
-  <desc id="story-llm-desc">Two matching judgments on the same case lead to a separate review of the underlying examination. The review tests for a finding both judgments could miss.</desc>
-  <rect x="17" y="28" width="208" height="207" fill="#e6eef8"/>
-  <rect x="12" y="22" width="208" height="207" fill="#f8fafd" stroke="#b5c8dd" stroke-width="1.3"/>
-  <rect x="12" y="22" width="6" height="207" fill="#152f50"/>
-  <text x="32" y="56" fill="#152f50" text-anchor="start" font-size="22" font-weight="600">Same case</text>
-  <path d="M32 72H198" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <text x="32" y="99" fill="#4f6885" text-anchor="start" font-size="17" font-weight="550">AI advice</text>
-  <path d="M32 114h115m-115 9h73" fill="none" stroke="#9bb1cb" stroke-width="2.5"/>
-  <text x="32" y="159" fill="#4f6885" text-anchor="start" font-size="17" font-weight="550">Clinician judgment</text>
-  <path d="M32 174h115m-115 9h73" fill="none" stroke="#9bb1cb" stroke-width="2.5"/>
-  <g data-appear="" data-from="0" data-to="0.27">
-  <path d="m166 112 6 6 12-15m-18 69 6 6 12-15" fill="none" stroke="#175aca" stroke-width="3.3"/>
+  <title id="story-llm-title">Learning from a gray-zone mammogram</title>
+  <desc id="story-llm-desc">Two branches lead from the same gray-zone mammogram. A teaching question prompts the reader to consider whether a finding was there before. A proposed message tests whether a language model can identify the earlier image needed to assess change.</desc>
+  <text x="8" y="29" fill="#152f50" font-size="21" font-weight="560">Gray-zone case</text>
+  <image href="../assets/research/nci-mammogram-2553.webp" x="8" y="43" width="167" height="230" preserveAspectRatio="xMidYMid slice"/>
+  <g data-appear="" data-from=".02" data-to=".30">
+    <path d="M13 76v-9h9m8 0h9v9m0 14v9h-9m-8 0h-9v-9" fill="none" stroke="#bbdfff" stroke-width="2.4"/>
   </g>
-  <path d="M205 115h37v63h-37" fill="none" stroke="#152f50" stroke-width="1.6"/>
-  <path d="M242 146H296" fill="none" stroke="#c1d7f3" stroke-width="2"/>
-  <path d="M242 146H296" fill="none" stroke="#175aca" stroke-width="2.5" data-draw="" data-from="0.15" data-to="0.46" pathLength="1"/>
-  <circle cx="372" cy="150" r="89" fill="#e1ebf7"/>
-  <circle cx="372" cy="150" r="81" fill="#284561"/>
-  <defs><clipPath id="plate-llm-lens"><circle cx="372" cy="150" r="79"/></clipPath></defs>
-  <g clip-path="url(#plate-llm-lens)">
-    <rect x="293" y="71" width="158" height="158" fill="#1a2736"/>
-    <image href="../assets/research/nci-mammogram-2553.webp" x="306" y="-87" width="1320" height="1819"/>
+  <path d="M175 154H183V84Q183 78 189 78H196" fill="none" stroke="#7691b2" stroke-width="2" pathLength="1" data-draw="" data-from=".16" data-to=".47"/>
+  <path d="M175 154H183V218Q183 224 189 224H196" fill="none" stroke="#4775ab" stroke-width="2" pathLength="1" data-draw="" data-from=".32" data-to=".63"/>
+  <g data-appear="" data-from=".28" data-to=".58">
+    <text x="207" y="63" fill="#506377" font-size="20">A teaching opportunity</text>
+    <text x="206" y="99" fill="#152f50" font-size="27" font-weight="550">
+      <tspan x="206">Was this area</tspan><tspan x="206" dy="30">present before?</tspan>
+    </text>
   </g>
-  <g data-shift-x="25" data-shift-y="-19" data-from="0.22" data-to="0.69">
-  <g data-appear="" data-from="0.26" data-to="0.6">
-  <path d="M343 141v-13h13m20 0h13v13m0 20v13h-13m-20 0h-13v-13" fill="none" stroke="#b9deff" stroke-width="2.4"/>
-  </g>
-  </g>
-  <path d="M405 221l31 29" fill="none" stroke="#496381" stroke-width="7"/>
-  <path d="M405 221l31 29" fill="none" stroke="#152f50" stroke-width="4.8"/>
-  <text x="369" y="34" fill="#152f50" text-anchor="middle" font-size="20" font-weight="600">Independent review</text>
-  <g data-appear="" data-from="0.65" data-to="0.93">
-  <text x="249" y="285" fill="#175aca" text-anchor="middle" font-size="20" font-weight="550">Could both judgments miss a finding?</text>
+  <g data-appear="" data-from=".49" data-to=".90">
+    <path d="M197 173H489V282H197Z" fill="#edf3ff"/>
+    <path d="M197 174v107" fill="none" stroke="#2454b6" stroke-width="3"/>
+    <text x="207" y="200" fill="#355686" font-size="20">An AI response to test</text>
+    <text x="206" y="237" fill="#17448e" font-size="25" font-weight="550">
+      <tspan x="206">“I need a prior image</tspan><tspan x="206" dy="30">to assess change.”</tspan>
+    </text>
   </g>
 </svg>
-<figcaption class="story-caption">An independent reviewer reads the exam without seeing the AI advice or the clinician’s report.</figcaption></figure>
+<figcaption class="story-caption">One case raises two questions. Would a prior image change the reader’s judgment? Would AI know to ask for it?</figcaption>
+</figure>
 </article>
 <article class="story-panel">
 <h2 class="story-panel-title">Explainable biomedical AI</h2>
@@ -285,38 +279,84 @@
 </article>
 <article class="story-panel">
 <h2 class="story-panel-title">Explainable biomedical AI</h2>
-<div class="story-text"><p class="story-kicker">Next experiment</p>
+<div class="story-text"><p class="story-kicker">Next study</p>
 <p class="story-line" data-scene="experiment">
-<strong class="story-key">Can a spectral signature predict <em>what a new sample will show?</em></strong>
-<span class="story-detail">I’m studying whether Raman spectra distinguish finer molecular differences, including DNA variants. An explanation should tell us which band to measure in an independent sample.</span></p></div>
+<strong class="story-key">Does seeing the model’s evidence <em>change a physician’s judgment?</em></strong>
+<span class="story-detail">I plan to ask physicians to mark the evidence behind their first reading of a scan, an ECG, or a spectrum. After seeing what the model highlights, they would explain why they kept or revised their interpretation.</span></p></div>
 <figure class="story-art">
 <svg class="story-scene" data-scene="experiment" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-experiment-title story-experiment-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-  <title id="story-experiment-title">Testing a proposed spectral explanation with an independent sample</title>
-  <desc id="story-experiment-desc">A candidate band from a discovery spectrum marks the same measurement window in a new sample. A question mark leaves the independent result open.</desc>
-  <text x="18" y="25" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">Discovery sample</text>
-  <text x="479" y="25" fill="#175aca" text-anchor="end" font-size="17" font-weight="550">Candidate band</text>
-  <rect x="298" y="36" width="32" height="213" fill="#e5efff"/>
-  <path d="M314 38v213" fill="none" stroke="#89a9d4" stroke-width="1.2" stroke-dasharray="3 5"/>
-  <path d="M19 112h463m-463 139h463" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <path d="M20.0 99.0 22.9 100.7 25.9 100.4 28.8 98.4 31.7 96.7 34.7 96.0 37.6 95.4 40.5 94.0 43.4 93.0 46.4 93.8 49.3 96.1 52.2 98.4 55.2 99.0 58.1 98.1 61.0 96.6 64.0 94.8 66.9 92.7 69.8 90.3 72.7 88.2 75.7 87.1 78.6 87.3 81.5 89.0 84.5 91.9 87.4 95.3 90.3 97.7 93.3 98.4 96.2 98.2 99.1 98.6 102.1 99.7 105.0 100.0 107.9 98.6 110.8 96.8 113.8 96.2 116.7 96.4 119.6 94.6 122.6 88.9 125.5 80.8 128.4 73.8 131.4 70.3 134.3 70.1 137.2 72.4 140.1 76.9 143.1 83.5 146.0 90.3 148.9 95.1 151.9 96.7 154.8 96.1 157.7 95.2 160.7 94.3 163.6 92.7 166.5 90.0 169.4 86.7 172.4 84.0 175.3 82.3 178.2 82.1 181.2 83.3 184.1 85.6 187.0 88.2 190.0 90.5 192.9 92.8 195.8 95.4 198.8 97.8 201.7 98.7 204.6 97.9 207.5 96.9 210.5 97.5 213.4 99.0 216.3 99.7 219.3 98.6 222.2 97.4 225.1 97.5 228.1 98.0 231.0 96.7 233.9 93.3 236.8 90.5 239.8 90.7 242.7 93.4 245.6 96.0 248.6 96.9 251.5 97.0 254.4 97.9 257.4 99.5 260.3 100.5 263.2 100.1 266.2 99.2 269.1 98.7 272.0 98.7 274.9 98.7 277.9 98.6 280.8 98.5 283.7 98.4 286.7 98.4 289.6 98.5 292.5 98.6 295.5 97.3 298.4 92.4 301.3 83.0 304.2 70.4 307.2 57.7 310.1 48.3 313.0 45.0 316.0 49.2 318.9 60.3 321.8 74.8 324.8 87.5 327.7 94.8 330.6 97.0 333.6 97.3 336.5 98.3 339.4 99.7 342.3 99.6 345.3 98.0 348.2 96.8 351.1 97.1 354.1 98.1 357.0 97.6 359.9 95.0 362.9 91.4 365.8 87.9 368.7 84.4 371.6 80.4 374.6 76.6 377.5 74.2 380.4 74.1 383.4 76.2 386.3 80.1 389.2 84.7 392.2 89.0 395.1 91.2 398.0 90.7 400.9 88.6 403.9 87.9 406.8 90.3 409.7 93.6 412.7 95.5 415.6 96.7 418.5 98.6 421.5 100.3 424.4 100.2 427.3 98.9 430.3 98.2 433.2 99.0 436.1 99.5 439.0 97.7 442.0 93.7 444.9 90.0 447.8 88.3 450.8 88.0 453.7 87.9 456.6 88.3 459.6 90.3 462.5 93.9 465.4 97.3 468.3 98.7 471.3 98.4 474.2 97.8 477.1 97.9 480.1 98.3 483.0 98.7" fill="none" stroke="#9db4ce" stroke-width="1.8"/>
-  <path d="M20.0 99.0 22.9 100.7 25.9 100.4 28.8 98.4 31.7 96.7 34.7 96.0 37.6 95.4 40.5 94.0 43.4 93.0 46.4 93.8 49.3 96.1 52.2 98.4 55.2 99.0 58.1 98.1 61.0 96.6 64.0 94.8 66.9 92.7 69.8 90.3 72.7 88.2 75.7 87.1 78.6 87.3 81.5 89.0 84.5 91.9 87.4 95.3 90.3 97.7 93.3 98.4 96.2 98.2 99.1 98.6 102.1 99.7 105.0 100.0 107.9 98.6 110.8 96.8 113.8 96.2 116.7 96.4 119.6 94.6 122.6 88.9 125.5 80.8 128.4 73.8 131.4 70.3 134.3 70.1 137.2 72.4 140.1 76.9 143.1 83.5 146.0 90.3 148.9 95.1 151.9 96.7 154.8 96.1 157.7 95.2 160.7 94.3 163.6 92.7 166.5 90.0 169.4 86.7 172.4 84.0 175.3 82.3 178.2 82.1 181.2 83.3 184.1 85.6 187.0 88.2 190.0 90.5 192.9 92.8 195.8 95.4 198.8 97.8 201.7 98.7 204.6 97.9 207.5 96.9 210.5 97.5 213.4 99.0 216.3 99.7 219.3 98.6 222.2 97.4 225.1 97.5 228.1 98.0 231.0 96.7 233.9 93.3 236.8 90.5 239.8 90.7 242.7 93.4 245.6 96.0 248.6 96.9 251.5 97.0 254.4 97.9 257.4 99.5 260.3 100.5 263.2 100.1 266.2 99.2 269.1 98.7 272.0 98.7 274.9 98.7 277.9 98.6 280.8 98.5 283.7 98.4 286.7 98.4 289.6 98.5 292.5 98.6 295.5 97.3 298.4 92.4 301.3 83.0 304.2 70.4 307.2 57.7 310.1 48.3 313.0 45.0 316.0 49.2 318.9 60.3 321.8 74.8 324.8 87.5 327.7 94.8 330.6 97.0 333.6 97.3 336.5 98.3 339.4 99.7 342.3 99.6 345.3 98.0 348.2 96.8 351.1 97.1 354.1 98.1 357.0 97.6 359.9 95.0 362.9 91.4 365.8 87.9 368.7 84.4 371.6 80.4 374.6 76.6 377.5 74.2 380.4 74.1 383.4 76.2 386.3 80.1 389.2 84.7 392.2 89.0 395.1 91.2 398.0 90.7 400.9 88.6 403.9 87.9 406.8 90.3 409.7 93.6 412.7 95.5 415.6 96.7 418.5 98.6 421.5 100.3 424.4 100.2 427.3 98.9 430.3 98.2 433.2 99.0 436.1 99.5 439.0 97.7 442.0 93.7 444.9 90.0 447.8 88.3 450.8 88.0 453.7 87.9 456.6 88.3 459.6 90.3 462.5 93.9 465.4 97.3 468.3 98.7 471.3 98.4 474.2 97.8 477.1 97.9 480.1 98.3 483.0 98.7" fill="none" stroke="#152f50" stroke-width="2.7" data-draw="" data-from="0.02" data-to="0.46" pathLength="1"/>
-  <path d="M276 47h16v-8h43v8h17" fill="none" stroke="#175aca" stroke-width="1.8"/>
-  <path d="M399 32h-48l-14 9" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <text x="18" y="161" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">Independent sample</text>
-  <path d="M20.0 238.0 21.6 239.8 23.3 239.6 24.9 238.0 26.6 237.2 28.2 237.9 29.8 238.6 31.5 237.5 33.1 235.1 34.8 233.4 36.4 233.4 38.0 234.4 39.7 235.2 41.3 235.7 42.9 236.4 44.6 237.4 46.2 238.1 47.9 238.2 49.5 237.9 51.1 237.4 52.8 237.0 54.4 236.8 56.1 237.4 57.7 238.6 59.3 239.2 61.0 238.6 62.6 237.5 64.3 237.2 65.9 237.5 67.5 236.7 69.2 233.8 70.8 230.3 72.5 228.7 74.1 229.2 75.7 230.1 77.4 230.1 79.0 230.1 80.7 231.9 82.3 235.2 83.9 237.5 85.6 237.4 87.2 236.1 88.8 235.9 90.5 237.2 92.1 238.4 93.8 238.4 95.4 237.7 97.0 237.7 98.7 238.6 100.3 239.2 102.0 239.0 103.6 238.2 105.2 237.4 106.9 237.0 108.5 236.9 110.2 237.2 111.8 237.6 113.4 237.5 115.1 236.6 116.7 235.6 118.4 234.9 120.0 234.1 121.6 231.7 123.3 227.5 124.9 223.3 126.6 220.7 128.2 219.5 129.8 218.1 131.5 215.8 133.1 214.6 134.7 216.2 136.4 219.8 138.0 222.6 139.7 223.6 141.3 224.1 142.9 225.9 144.6 228.5 146.2 229.8 147.9 229.2 149.5 228.3 151.1 228.8 152.8 230.7 154.4 232.4 156.1 233.2 157.7 233.6 159.3 234.4 161.0 235.5 162.6 236.4 164.3 236.8 165.9 237.1 167.5 237.2 169.2 237.4 170.8 237.8 172.4 238.8 174.1 239.5 175.7 239.2 177.4 237.9 179.0 237.0 180.6 237.4 182.3 238.4 183.9 238.2 185.6 236.9 187.2 236.3 188.8 237.7 190.5 239.7 192.1 240.0 193.8 238.4 195.4 236.9 197.0 237.0 198.7 237.6 200.3 236.4 202.0 233.1 203.6 229.7 205.2 228.0 206.9 227.6 208.5 227.3 210.2 226.9 211.8 227.6 213.4 230.0 215.1 233.0 216.7 235.2 218.3 236.0 220.0 236.2 221.6 236.5 223.3 237.0 224.9 237.7 226.5 238.5 228.2 239.0 229.8 238.8 231.5 238.1 233.1 237.8 234.7 238.3 236.4 238.6 238.0 237.7 239.7 236.1 241.3 235.6 242.9 236.8 244.6 237.9 246.2 237.2 247.9 235.0 249.5 233.5 251.1 233.8 252.8 234.2 254.4 233.1 256.1 230.9 257.7 230.2 259.3 231.8 261.0 234.3 262.6 235.5 264.2 235.4 265.9 235.7 267.5 237.1 269.2 238.6 270.8 238.8 272.4 237.8 274.1 236.9 275.7 236.8 277.4 237.3 279.0 237.7" fill="none" stroke="#b5c8de" stroke-width="2.3"/>
-  <path d="M348.0 238.0 348.9 239.8 349.7 239.6 350.6 238.0 351.4 237.2 352.3 238.1 353.1 239.0 354.0 238.4 354.8 236.8 355.7 236.2 356.5 237.1 357.4 238.5 358.3 239.0 359.1 238.6 360.0 238.2 360.8 238.4 361.7 238.5 362.5 238.3 363.4 237.9 364.2 237.4 365.1 236.9 365.9 236.7 366.8 237.2 367.7 238.2 368.5 238.4 369.4 237.3 370.2 235.5 371.1 234.3 371.9 233.6 372.8 231.9 373.6 228.6 374.5 225.3 375.3 224.1 376.2 225.4 377.1 227.1 377.9 227.5 378.8 227.8 379.6 229.7 380.5 233.1 381.3 235.6 382.2 235.8 383.0 234.9 383.9 235.0 384.7 236.4 385.6 237.7 386.4 237.5 387.3 236.5 388.2 236.0 389.0 236.1 389.9 235.7 390.7 234.1 391.6 231.7 392.4 228.9 393.3 226.2 394.1 223.6 395.0 221.2 395.8 219.0 396.7 216.5 397.6 213.7 398.4 211.4 399.3 210.5 400.1 210.6 401.0 210.3 401.8 209.4 402.7 209.3 403.5 211.5 404.4 215.3 405.2 218.5 406.1 220.1 407.0 221.7 407.8 224.7 408.7 228.4 409.5 230.4 410.4 229.8 411.2 228.4 412.1 228.3 412.9 229.4 413.8 229.7 414.6 228.5 415.5 227.3 416.4 227.6 417.2 229.2 418.1 230.5 418.9 230.7 419.8 230.5 420.6 230.9 421.5 231.9 422.3 232.9 423.2 233.8 424.0 234.5 424.9 235.2 425.8 235.8 426.6 236.7 427.5 238.0 428.3 239.0 429.2 238.8 430.0 237.7 430.9 236.9 431.7 237.4 432.6 238.3 433.4 238.2 434.3 236.9 435.2 236.3 436.0 237.7 436.9 239.7 437.7 240.0 438.6 238.4 439.4 237.0 440.3 237.3 441.1 238.4 442.0 238.2 442.8 236.3 443.7 234.7 444.6 235.0 445.4 236.0 446.3 235.9 447.1 234.3 448.0 232.3 448.8 231.3 449.7 230.9 450.5 230.2 451.4 229.1 452.2 228.3 453.1 228.4 453.9 229.3 454.8 230.8 455.7 232.6 456.5 234.1 457.4 235.0 458.2 235.2 459.1 235.8 459.9 236.9 460.8 237.7 461.6 237.2 462.5 236.0 463.3 235.9 464.2 237.6 465.1 239.3 465.9 239.3 466.8 237.9 467.6 237.3 468.5 238.4 469.3 239.6 470.2 238.9 471.0 236.9 471.9 235.8 472.7 236.9 473.6 238.6 474.5 238.9 475.3 238.0 476.2 237.5 477.0 238.3 477.9 239.4 478.7 239.2 479.6 238.0 480.4 237.0 481.3 236.9 482.1 237.3 483.0 237.7" fill="none" stroke="#b5c8de" stroke-width="2.3"/>
-  <path d="M20.0 238.0 21.6 239.8 23.3 239.6 24.9 238.0 26.6 237.2 28.2 237.9 29.8 238.6 31.5 237.5 33.1 235.1 34.8 233.4 36.4 233.4 38.0 234.4 39.7 235.2 41.3 235.7 42.9 236.4 44.6 237.4 46.2 238.1 47.9 238.2 49.5 237.9 51.1 237.4 52.8 237.0 54.4 236.8 56.1 237.4 57.7 238.6 59.3 239.2 61.0 238.6 62.6 237.5 64.3 237.2 65.9 237.5 67.5 236.7 69.2 233.8 70.8 230.3 72.5 228.7 74.1 229.2 75.7 230.1 77.4 230.1 79.0 230.1 80.7 231.9 82.3 235.2 83.9 237.5 85.6 237.4 87.2 236.1 88.8 235.9 90.5 237.2 92.1 238.4 93.8 238.4 95.4 237.7 97.0 237.7 98.7 238.6 100.3 239.2 102.0 239.0 103.6 238.2 105.2 237.4 106.9 237.0 108.5 236.9 110.2 237.2 111.8 237.6 113.4 237.5 115.1 236.6 116.7 235.6 118.4 234.9 120.0 234.1 121.6 231.7 123.3 227.5 124.9 223.3 126.6 220.7 128.2 219.5 129.8 218.1 131.5 215.8 133.1 214.6 134.7 216.2 136.4 219.8 138.0 222.6 139.7 223.6 141.3 224.1 142.9 225.9 144.6 228.5 146.2 229.8 147.9 229.2 149.5 228.3 151.1 228.8 152.8 230.7 154.4 232.4 156.1 233.2 157.7 233.6 159.3 234.4 161.0 235.5 162.6 236.4 164.3 236.8 165.9 237.1 167.5 237.2 169.2 237.4 170.8 237.8 172.4 238.8 174.1 239.5 175.7 239.2 177.4 237.9 179.0 237.0 180.6 237.4 182.3 238.4 183.9 238.2 185.6 236.9 187.2 236.3 188.8 237.7 190.5 239.7 192.1 240.0 193.8 238.4 195.4 236.9 197.0 237.0 198.7 237.6 200.3 236.4 202.0 233.1 203.6 229.7 205.2 228.0 206.9 227.6 208.5 227.3 210.2 226.9 211.8 227.6 213.4 230.0 215.1 233.0 216.7 235.2 218.3 236.0 220.0 236.2 221.6 236.5 223.3 237.0 224.9 237.7 226.5 238.5 228.2 239.0 229.8 238.8 231.5 238.1 233.1 237.8 234.7 238.3 236.4 238.6 238.0 237.7 239.7 236.1 241.3 235.6 242.9 236.8 244.6 237.9 246.2 237.2 247.9 235.0 249.5 233.5 251.1 233.8 252.8 234.2 254.4 233.1 256.1 230.9 257.7 230.2 259.3 231.8 261.0 234.3 262.6 235.5 264.2 235.4 265.9 235.7 267.5 237.1 269.2 238.6 270.8 238.8 272.4 237.8 274.1 236.9 275.7 236.8 277.4 237.3 279.0 237.7" fill="none" stroke="#175aca" stroke-width="2.5" data-draw="" data-from="0.4" data-to="0.75" pathLength="1"/>
-  <path d="M348.0 238.0 348.9 239.8 349.7 239.6 350.6 238.0 351.4 237.2 352.3 238.1 353.1 239.0 354.0 238.4 354.8 236.8 355.7 236.2 356.5 237.1 357.4 238.5 358.3 239.0 359.1 238.6 360.0 238.2 360.8 238.4 361.7 238.5 362.5 238.3 363.4 237.9 364.2 237.4 365.1 236.9 365.9 236.7 366.8 237.2 367.7 238.2 368.5 238.4 369.4 237.3 370.2 235.5 371.1 234.3 371.9 233.6 372.8 231.9 373.6 228.6 374.5 225.3 375.3 224.1 376.2 225.4 377.1 227.1 377.9 227.5 378.8 227.8 379.6 229.7 380.5 233.1 381.3 235.6 382.2 235.8 383.0 234.9 383.9 235.0 384.7 236.4 385.6 237.7 386.4 237.5 387.3 236.5 388.2 236.0 389.0 236.1 389.9 235.7 390.7 234.1 391.6 231.7 392.4 228.9 393.3 226.2 394.1 223.6 395.0 221.2 395.8 219.0 396.7 216.5 397.6 213.7 398.4 211.4 399.3 210.5 400.1 210.6 401.0 210.3 401.8 209.4 402.7 209.3 403.5 211.5 404.4 215.3 405.2 218.5 406.1 220.1 407.0 221.7 407.8 224.7 408.7 228.4 409.5 230.4 410.4 229.8 411.2 228.4 412.1 228.3 412.9 229.4 413.8 229.7 414.6 228.5 415.5 227.3 416.4 227.6 417.2 229.2 418.1 230.5 418.9 230.7 419.8 230.5 420.6 230.9 421.5 231.9 422.3 232.9 423.2 233.8 424.0 234.5 424.9 235.2 425.8 235.8 426.6 236.7 427.5 238.0 428.3 239.0 429.2 238.8 430.0 237.7 430.9 236.9 431.7 237.4 432.6 238.3 433.4 238.2 434.3 236.9 435.2 236.3 436.0 237.7 436.9 239.7 437.7 240.0 438.6 238.4 439.4 237.0 440.3 237.3 441.1 238.4 442.0 238.2 442.8 236.3 443.7 234.7 444.6 235.0 445.4 236.0 446.3 235.9 447.1 234.3 448.0 232.3 448.8 231.3 449.7 230.9 450.5 230.2 451.4 229.1 452.2 228.3 453.1 228.4 453.9 229.3 454.8 230.8 455.7 232.6 456.5 234.1 457.4 235.0 458.2 235.2 459.1 235.8 459.9 236.9 460.8 237.7 461.6 237.2 462.5 236.0 463.3 235.9 464.2 237.6 465.1 239.3 465.9 239.3 466.8 237.9 467.6 237.3 468.5 238.4 469.3 239.6 470.2 238.9 471.0 236.9 471.9 235.8 472.7 236.9 473.6 238.6 474.5 238.9 475.3 238.0 476.2 237.5 477.0 238.3 477.9 239.4 478.7 239.2 479.6 238.0 480.4 237.0 481.3 236.9 482.1 237.3 483.0 237.7" fill="none" stroke="#175aca" stroke-width="2.5" data-draw="" data-from="0.68" data-to="0.9" pathLength="1"/>
-  <g data-shift-x="-28" data-shift-y="0" data-from="0.38" data-to="0.79">
-  <path d="M296 187v48m36-48v48" fill="none" stroke="#175aca" stroke-width="1.9"/>
+  <title id="story-experiment-title">What a physician sees before and after an AI explanation</title>
+  <desc id="story-experiment-desc">In three illustrative examples, an oval marks the evidence a physician identifies first. Blue corners then reveal what the model highlights. The marks overlap on a brain scan and a spectral peak, but they pick out different parts of an ECG. The physician can reconsider either reading.</desc>
+  <defs>
+    <radialGradient id="xai-scan-tissue" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#cbd8e3"/>
+      <stop offset=".72" stop-color="#9dafc0"/>
+      <stop offset="1" stop-color="#dce6ee"/>
+    </radialGradient>
+    <pattern id="xai-ecg-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12V0h12" fill="none" stroke="#d5e0ec" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <g fill="#223b50" font-size="17" font-weight="550">
+    <ellipse cx="23" cy="20" rx="11" ry="8" fill="none" stroke="#233d50" stroke-width="2.5"/>
+    <text x="44" y="26">Physician’s first read</text>
   </g>
-  <g data-appear="" data-from="0.65" data-to="0.9">
-  <text x="314" y="225" fill="#175aca" text-anchor="middle" font-size="30" font-weight="600">?</text>
+  <g data-appear="" data-from=".35" data-to=".52">
+    <path d="M241 18v-6h7m7 0h7v6m0 5v6h-7m-7 0h-7v-6" fill="none" stroke="#175aca" stroke-width="2.5"/>
+    <text x="272" y="26" fill="#175aca" font-size="17" font-weight="550">AI highlight</text>
   </g>
-  <path d="M300 265h28" fill="none" stroke="#175aca" stroke-width="2"/>
-  <text x="320" y="290" fill="#175aca" text-anchor="middle" font-size="18" font-weight="600">Does the peak recur?</text>
+  <path d="M10 44h480" stroke="#ccd7e1"/>
+  <g fill="#152f50" text-anchor="middle" font-size="19" font-weight="600">
+    <text x="84" y="76">Brain scan</text>
+    <text x="250" y="76">ECG</text>
+    <text x="416" y="76">Spectrum</text>
+  </g>
+  <g transform="translate(10 89)">
+    <rect width="148" height="125" rx="6" fill="#eff4f8" stroke="#cbd7e2"/>
+    <path d="M74 7c-29-2-54 22-55 52-2 28 20 56 51 59 29 3 57-20 59-49 3-32-21-60-55-62Z" fill="#e0e8ef" stroke="#9aaebf" stroke-width="1.4"/>
+    <path d="M73 12c-12-3-25 5-33 15-8 9-15 20-15 34-1 20 12 41 28 48 9 4 15 5 21 4 6 1 17-2 25-7 15-10 25-29 25-45 0-16-6-28-18-39-9-7-21-12-33-10Z" fill="url(#xai-scan-tissue)" stroke="#70899f" stroke-width="1.5"/>
+    <g fill="none" stroke="#728b9e" stroke-width="1.3" opacity=".82">
+      <path d="M73 14c4 13-4 21 1 32m0 37c-2 10 3 20 0 28"/>
+      <path d="M62 18c-3 7-11 6-13 14m-8-1c2 7-7 9-6 16m-7 15c8-3 7-11 15-12m-9 31c6-4 10-2 12-10m-6 19c4-4 12-4 13-10m-4 20c7-3 13 0 16-8"/>
+      <path d="M84 18c4 7 11 7 14 14m9-1c-2 7 7 8 7 15m8 16c-8-3-8-11-15-12m7 31c-6-4-9-3-13-10m7 19c-7-5-11-3-15-10m5 19c-8-3-13 1-17-7"/>
+    </g>
+    <path d="M53 48c8 0 14 3 20 10l2 7-7 10c1-8-1-11-6-14-4-3-7-8-9-13Zm42 0c-8 0-14 3-20 10l-2 7 7 10c-1-8 1-11 6-14 4-3 7-8 9-13Z" fill="#657d91"/>
+    <path d="M94 35c5-3 10-3 13 1 4 4 2 10-3 12-4 2-10 0-12-4-1-4-1-6 2-9Z" fill="#e2e9f0"/>
+    <ellipse cx="100" cy="41" rx="16" ry="12" fill="none" stroke="#233d50" stroke-width="2.5" pathLength="1" data-draw="" data-from=".03" data-to=".32"/>
+    <g data-appear="" data-from=".40" data-to=".65">
+      <path d="M81 32v-8h9m20 0h9v8m0 19v8h-9m-20 0h-9v-8" fill="none" stroke="#175aca" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(176 89)">
+    <rect width="148" height="125" rx="6" fill="#f7f9fc" stroke="#cbd7e2"/>
+    <rect x="1" y="1" width="146" height="123" rx="5" fill="url(#xai-ecg-grid)"/>
+    <path d="M4 76h6q5-8 11 0h3l3 4 4-40 5 50 4-17 7-1q8-23 17-1l5 4h7q6-8 12 0h4l3 5 4-40 5 50 4-17 7-1q9-23 18-1l5 4h6" fill="none" stroke="#536b80" stroke-width="2.4"/>
+    <ellipse cx="32" cy="66" rx="14" ry="33" fill="none" stroke="#233d50" stroke-width="2.5" pathLength="1" data-draw="" data-from=".06" data-to=".36"/>
+    <g data-appear="" data-from=".45" data-to=".70">
+      <rect x="111" y="48" width="26" height="34" fill="#74a8ff" opacity=".18"/>
+      <path d="M110 55v-8h8m13 0h7v8m0 20v8h-7m-13 0h-8v-8" fill="none" stroke="#175aca" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(342 89)">
+    <rect width="148" height="125" rx="6" fill="#f7f9fc" stroke="#cbd7e2"/>
+    <path d="M8 98h132" fill="none" stroke="#c1cedb"/>
+    <path d="M5 96q3-3 5-1l4-2 4 1q5-1 9-16 4-13 6-5l3 12 4 4 4-1 4 2 3-2 4 1q4-1 8-11 4-20 7-12l3 15 4 5 4-2q5-2 8-25l4-29q1-9 3 1l4 37q2 12 6 14l4 3 4-1 3 1q4-3 8-14 3-11 5-3l3 12 4 6 5 1" fill="none" stroke="#536b80" stroke-width="2.4"/>
+    <ellipse cx="94" cy="43" rx="13" ry="24" fill="none" stroke="#233d50" stroke-width="2.5" pathLength="1" data-draw="" data-from=".09" data-to=".39"/>
+    <g data-appear="" data-from=".50" data-to=".75">
+      <path d="M78 26v-9h8m15 0h8v9m0 34v9h-8m-15 0h-8v-9" fill="none" stroke="#175aca" stroke-width="3"/>
+    </g>
+  </g>
+  <g fill="#405a73" text-anchor="middle" font-size="17" font-weight="500" data-appear="" data-from=".66" data-to=".86">
+    <text x="84" y="240">Same region</text>
+    <text x="250" y="240">Different intervals</text>
+    <text x="416" y="240">Same peak</text>
+  </g>
+  <g data-appear="" data-from=".75" data-to="1">
+    <path d="M10 259h480" stroke="#ccd7e1"/>
+    <text x="250" y="292" text-anchor="middle" fill="#152f50" font-size="21" font-weight="550">“Would I change my first reading?”</text>
+  </g>
 </svg>
-<figcaption class="story-caption">The shaded band marks the region to measure in a new sample.</figcaption></figure>
+<figcaption class="story-caption">In the ECG example, the AI draws attention to a part of the tracing the physician initially left unmarked.</figcaption></figure>
 </article>
 <article class="story-panel">
 <h2 class="story-panel-title">Biomedical knowledge graphs</h2>
@@ -423,51 +463,99 @@
 <h2 class="story-panel-title">Biomedical knowledge graphs</h2>
 <div class="story-text"><p class="story-kicker">Research direction</p>
 <p class="story-line" data-scene="patient">
-<strong class="story-key">Does the published evidence <em>apply to this patient?</em></strong>
-<span class="story-detail">I plan to match conditions in guidelines and studies against patient records. A missing result or conflicting finding should be visible before a clinician acts on a recommendation.</span></p></div>
+<strong class="story-key">Does this guideline <em>apply to this patient?</em></strong>
+<span class="story-detail">I plan to build one knowledge graph from a clinical guideline and another from a patient’s record. Mapping the two could show which conditions the patient meets, where the evidence conflicts, and what the record leaves unknown.</span></p></div>
 <figure class="story-art">
 <svg class="story-scene" data-scene="patient" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-patient-title story-patient-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
-  <title id="story-patient-title">Checking which recommendation applies to a patient</title>
-  <desc id="story-patient-desc">An illustrative guideline asks about prior treatment and kidney function. The example record documents one condition and lacks the other, leaving the recommendation unresolved.</desc>
-  <rect x="11" y="48" width="218" height="193" fill="#f8fafd" stroke="#b5c8dd" stroke-width="1.2"/>
-  <rect x="271" y="48" width="218" height="193" fill="#f0f5fc" stroke="#9eb8d6" stroke-width="1.2"/>
-  <rect x="11" y="48" width="218" height="4" fill="#152f50"/>
-  <rect x="271" y="48" width="218" height="4" fill="#175aca"/>
-  <text x="24" y="30" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">Guideline conditions</text>
-  <text x="284" y="30" fill="#152f50" text-anchor="start" font-size="20" font-weight="600">Patient record</text>
-  <path d="M23 151H216" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <path d="M283 151H476" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <circle cx="35" cy="100" r="7" fill="#152f50"/>
-  <path d="M35 107v64" fill="none" stroke="#93abc7" stroke-width="1.5"/>
-  <circle cx="35" cy="178" r="7" fill="#fff" stroke="#152f50" stroke-width="2"/>
-  <text x="52" y="106" fill="#152f50" text-anchor="start" font-size="17" font-weight="550">Prior treatment</text>
-  <text x="52" y="184" fill="#152f50" text-anchor="start" font-size="17" font-weight="550">Kidney function</text>
-  <path d="M198 100h102" fill="none" stroke="#b5c8dd" stroke-width="1.5"/>
-  <path d="M198 100h102" fill="none" stroke="#175aca" stroke-width="2.8" data-draw="" data-from="0.02" data-to="0.44" pathLength="1" id="plate-patient-match"/>
-  <circle cx="0" cy="0" r="3.5" fill="#175aca" data-follow="plate-patient-match" data-from="0.02" data-to="0.44" aria-hidden="true"/>
-  <circle cx="306" cy="100" r="10" fill="#c5dcfc"/>
-  <path d="m301 100 3 3 6-8" fill="none" stroke="#175aca" stroke-width="2.1"/>
-  <text x="326" y="106" fill="#152f50" text-anchor="start" font-size="17" font-weight="550">Documented</text>
-  <path d="M198 178h98" fill="none" stroke="#b5c8dd" stroke-width="1.5" stroke-dasharray="4 5"/>
-  <rect x="298" y="169" width="16" height="16" fill="#fff" rx="1" stroke="#778da7" stroke-width="1.6" stroke-dasharray="3 3"/>
-  <text x="326" y="184" fill="#4f6885" text-anchor="start" font-size="17" font-weight="500">Missing</text>
-  <path d="M306 196v25" fill="none" stroke="#b5c8dd" stroke-width="1.2"/>
-  <path d="M306 197v41q0 16-16 16h-44" fill="none" stroke="#175aca" stroke-width="2.2" data-draw="" data-from="0.43" data-to="0.85" pathLength="1"/>
-  <g data-appear="" data-from="0.64" data-to="0.94">
-  <circle cx="241" cy="254" r="4" fill="#175aca"/><text x="240" y="288" fill="#175aca" text-anchor="middle" font-size="19" font-weight="600">Review before applying</text>
+  <title id="story-patient-title">Mapping a guideline graph to a patient record graph</title>
+  <desc id="story-patient-desc">In this illustrative guideline, a scan must have a date and image the knee. In the separate patient graph, an MRI images the knee on the left side. Dashed links map scan to MRI and knee to knee. The patient record has no date to map.</desc>
+  <defs>
+    <mask id="patient-map-exam" maskUnits="userSpaceOnUse" x="147" y="112" width="206" height="16">
+      <path d="M150 120H350" fill="none" stroke="white" stroke-width="9" data-draw="" data-from=".45" data-to=".69" pathLength="1"/>
+    </mask>
+    <mask id="patient-map-site" maskUnits="userSpaceOnUse" x="196" y="227" width="108" height="16">
+      <path d="M200 235H300" fill="none" stroke="white" stroke-width="9" data-draw="" data-from=".55" data-to=".80" pathLength="1"/>
+    </mask>
+  </defs>
+
+  <g fill="#152f50">
+    <g fill="#eff4fa" stroke="#52718e" stroke-width="1.5">
+      <path d="M17 9h15l6 6v17H17z M32 9v7h6 M21 21h12m-12 5h9"/>
+      <path d="M272 9h15l6 6v17h-21z M287 9v7h6 M276 21h12m-12 5h9"/>
+    </g>
+    <g font-size="22" font-weight="600">
+      <text x="47" y="29">Guideline</text>
+      <text x="302" y="29">Patient record</text>
+    </g>
+    <g font-size="19" fill="#425e78">
+      <text x="17" y="58">“Dated knee scan”</text>
+      <text x="272" y="58">“Left knee MRI”</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#bfcede" stroke-width="1.4">
+    <path d="M17 72h209m46 0h211"/>
+    <path d="M120 72v16m260-16v16" data-draw="" data-from="0" data-to=".16" pathLength="1"/>
+  </g>
+
+  <g fill="none" stroke="#526f89" stroke-width="2.4">
+    <path d="M104 144L54 211" data-draw="" data-from=".12" data-to=".39" pathLength="1"/>
+    <path d="M133 146L164 209" data-draw="" data-from=".12" data-to=".39" pathLength="1"/>
+    <path d="M367 146L336 209" data-draw="" data-from=".16" data-to=".43" pathLength="1"/>
+    <path d="M396 144L446 211" data-draw="" data-from=".16" data-to=".43" pathLength="1"/>
+  </g>
+  <g fill="#384f66" font-size="17" font-style="italic" text-anchor="middle" stroke="white" stroke-width="7" paint-order="stroke" data-appear="" data-from=".20" data-to=".47">
+    <text x="73" y="184">needs</text>
+    <text x="150" y="184">site</text>
+    <text x="350" y="184">site</text>
+    <text x="429" y="184">side</text>
+  </g>
+
+  <g fill="none" stroke="#245ab6" stroke-width="2.6" stroke-dasharray="5 6">
+    <path d="M150 120H350" mask="url(#patient-map-exam)"/>
+    <path d="M200 235H300" mask="url(#patient-map-site)"/>
+  </g>
+  <text x="250" y="109" fill="#244f9a" font-size="17" font-weight="550" text-anchor="middle" data-appear="" data-from=".49" data-to=".72">maps to</text>
+
+  <g data-appear="" data-from=".03" data-to=".23">
+    <g stroke-width="2">
+      <circle cx="120" cy="120" r="30" fill="#eef3f8" stroke="#43647f"/>
+      <circle cx="380" cy="120" r="30" fill="#eaf2ff" stroke="#34619f"/>
+    </g>
+    <g text-anchor="middle" fill="#152f50" font-size="20" font-weight="600">
+      <text x="120" y="127">Scan</text>
+      <text x="380" y="127">MRI</text>
+    </g>
+  </g>
+  <g data-appear="" data-from=".21" data-to=".45">
+    <g stroke-width="1.9">
+      <circle cx="39" cy="235" r="27" fill="#fff" stroke="#506a81"/>
+      <circle cx="174" cy="235" r="27" fill="#eef3f8" stroke="#43647f"/>
+      <circle cx="326" cy="235" r="27" fill="#eaf2ff" stroke="#34619f"/>
+      <circle cx="461" cy="235" r="27" fill="#fff" stroke="#506a81"/>
+    </g>
+    <g text-anchor="middle" fill="#152f50" font-size="18" font-weight="550">
+      <text x="39" y="241">Date</text>
+      <text x="174" y="241">Knee</text>
+      <text x="326" y="241">Knee</text>
+      <text x="461" y="241">Left</text>
+    </g>
+  </g>
+  <g data-appear="" data-from=".73" data-to=".96">
+    <path d="M39 268v16h12" fill="none" stroke="#89632d" stroke-width="1.6"/>
+    <text x="58" y="290" fill="#785627" font-size="18" font-weight="550">No date in record</text>
   </g>
 </svg>
-<figcaption class="story-caption">In this example, a missing kidney function result leaves one condition unresolved.</figcaption></figure>
+<figcaption class="story-caption">In this example, the MRI and its body site match the guideline. The missing scan date leaves one condition unresolved.</figcaption></figure>
 </article>
 </div>
 <div class="story-footer"><div class="story-steps" role="group" aria-label="Research story steps"><button class="story-step" type="button" data-scene="evidence" title="From prediction to decision" aria-label="1 of 8. From prediction to decision"><span class="story-step-label" aria-hidden="true">Overview</span><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="judgment" title="Independent clinical judgment" aria-label="2 of 8. Independent clinical judgment"><span class="story-step-fill" aria-hidden="true"></span></button>
-<button class="story-step" type="button" data-scene="reliability" title="Reliability across cohorts" aria-label="3 of 8. Reliability across cohorts"><span class="story-step-label" aria-hidden="true">Clinical safety</span><span class="story-step-fill" aria-hidden="true"></span></button>
-<button class="story-step" type="button" data-scene="llm" title="Uncertainty and independent review" aria-label="4 of 8. Uncertainty and independent review"><span class="story-step-fill" aria-hidden="true"></span></button>
+<button class="story-step" type="button" data-scene="reliability" title="How an AI score enters one of three zones" aria-label="3 of 8. How an AI score enters one of three zones"><span class="story-step-label" aria-hidden="true">Clinical safety</span><span class="story-step-fill" aria-hidden="true"></span></button>
+<button class="story-step" type="button" data-scene="llm" title="Learning from gray-zone cases" aria-label="4 of 8. Learning from gray-zone cases"><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="spectrum" title="From spectrum to barcode" aria-label="5 of 8. From spectrum to barcode"><span class="story-step-label" aria-hidden="true">Explainable AI</span><span class="story-step-fill" aria-hidden="true"></span></button>
-<button class="story-step" type="button" data-scene="experiment" title="Testing a spectral explanation" aria-label="6 of 8. Testing a spectral explanation"><span class="story-step-fill" aria-hidden="true"></span></button>
+<button class="story-step" type="button" data-scene="experiment" title="Comparing AI evidence with clinical judgment" aria-label="6 of 8. Comparing AI evidence with clinical judgment"><span class="story-step-fill" aria-hidden="true"></span></button>
 <button class="story-step" type="button" data-scene="sources" title="Tracing a finding to its source" aria-label="7 of 8. Tracing a finding to its source"><span class="story-step-label" aria-hidden="true">Knowledge graphs</span><span class="story-step-fill" aria-hidden="true"></span></button>
-<button class="story-step" type="button" data-scene="patient" title="Does the evidence apply?" aria-label="8 of 8. Does the evidence apply?"><span class="story-step-fill" aria-hidden="true"></span></button></div>
+<button class="story-step" type="button" data-scene="patient" title="Mapping guidelines to patient records" aria-label="8 of 8. Mapping guidelines to patient records"><span class="story-step-fill" aria-hidden="true"></span></button></div>
 <span class="story-count" aria-hidden="true">01 / 08</span>
 <div class="story-controls" role="group" aria-label="Slide navigation">
 <button type="button" class="story-prev" aria-controls="research-slide" disabled><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Previous</span></button>

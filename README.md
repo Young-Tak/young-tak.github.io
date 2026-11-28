@@ -55,7 +55,7 @@ story or viewing it with JavaScript disabled displays all eight articles in orde
 Photo credit for the archived `clinician-at-monitor.webp` asset:
 [César Badilla Miranda](https://unsplash.com/photos/a-man-in-scrubs-and-a-stethoscope-looking-at-a-monitor-0Fv4M2hSZJU) · [Unsplash License](https://unsplash.com/license).
 
-The independent-review slide uses an NCI teaching mammogram. The original arrow
+The gray-zone case illustration uses an NCI teaching mammogram. The original arrow
 is part of the source radiograph.
 [National Cancer Institute, Visuals Online 2553, public domain](https://commons.wikimedia.org/wiki/File:Mammogram_showing_small_lesion.jpg).
 
