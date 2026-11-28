@@ -1,5 +1,10 @@
 'use strict';
 const papers = [...document.querySelectorAll('.publication')];
+function allWorkOrder(paper) {
+  return Number(paper.dataset.allOrder ?? paper.id.slice(4));
+}
+const allPapers = [...papers].sort((a, b) =>
+  Number(b.dataset.year) - Number(a.dataset.year) || allWorkOrder(a) - allWorkOrder(b));
 const search = document.querySelector('#pub-search');
 const collectionButtons = [...document.querySelectorAll('[data-collection]')];
 const topicSelect = document.querySelector('#topic-filter');
@@ -8,8 +13,7 @@ function filterPublications() {
   const query = search.value.trim().toLocaleLowerCase();
   const topic = topicSelect.value;
   let count = 0;
-  const ordered = collection === 'selected' ? papers : [...papers].sort((a,b) =>
-    Number(b.dataset.year) - Number(a.dataset.year) || Number(a.id.slice(4)) - Number(b.id.slice(4)));
+  const ordered = collection === 'selected' ? papers : allPapers;
   const list = document.querySelector('.publication-list');
   ordered.forEach(paper => list.append(paper));
   papers.forEach(paper => {
