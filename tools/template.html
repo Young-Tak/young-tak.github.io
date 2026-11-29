@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-view="landing">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>Young-Tak Kim — Clinical AI Safety &amp; Biomedical Informatics</title>
+<meta content="Young-Tak Kim, PhD, MGH / Harvard Medical School. Developing methods to establish when biomedical AI provides reliable evidence for care and discovery." name="description"/>
+<meta content="Young-Tak Kim, PhD — Research &amp; Publications" property="og:title"/>
+<meta content="Young-Tak Kim, PhD, MGH / Harvard Medical School. Developing methods to establish when biomedical AI provides reliable evidence for care and discovery." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://young-tak.github.io/" property="og:url"/>
+<link href="https://young-tak.github.io/" rel="canonical"/>
+<meta content="#ffffff" name="theme-color"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Young-Tak Kim","honorificSuffix":"PhD","jobTitle":"Research Fellow, Radiology","affiliation":[{"@type":"Organization","name":"Massachusetts General Hospital"},{"@type":"Organization","name":"Harvard Medical School"}],"sameAs":["https://orcid.org/0000-0003-3604-6580","https://www.linkedin.com/in/young-tak-kim/","https://scholar.google.co.kr/citations?user=4RyYKDAAAAAJ"],"knowsAbout":["Clinical AI safety","Human–AI decision-making","Biomedical informatics"],"url":"https://young-tak.github.io/"}</script>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="assets/fonts/geist-latin-variable.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="assets/fonts/roboto-latin-variable.woff2" rel="preload" type="font/woff2"/>
+<link href="assets/fonts/roboto.css" rel="stylesheet"/>
+<link href="redesign.css?v=20261129" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="network-hero.js?v=1"></script>
+<script defer src="redesign.js?v=20261129"></script>
+<script defer src="analytics.js?v=story-1"></script>
+</head>
+<body>
+<a class="skip-link" href="#brief">Skip to content</a>
+<div class="landing-network" aria-hidden="true" data-renderer="static"><img class="landing-network-static" src="assets/research/network-static.svg" alt="" width="1440" height="650" decoding="async"/></div>
+
+<header class="bar" id="bar">
+  <a class="bar-name" href="#top"><span class="bar-who">Young-Tak Kim <small>PhD</small></span><span class="bar-field">Clinical AI Safety &amp; Biomedical Informatics</span></a>
+  <nav class="bar-nav section-nav" aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#background">Background</a>
+    <a href="#service">Service</a>
+    <a href="#patents">Patents</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="bar-cv cv-link" href="assets/Young_Tak_Kim_CV_2026.pdf?v=2edd7788c7" rel="noopener" target="_blank">CV <span>PDF</span></a>
+  <span class="bar-progress" aria-hidden="true"></span>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-inner wrap">
+    <h1 class="hero-title" id="hero-title"><span class="line"><span>AI has an answer.</span></span>
+<span class="line line-q"><span>Should we act on it?</span></span></h1>
+    <div class="hero-row">
+      <div class="hero-lede">
+        <p>I develop methods that define <strong>when clinical AI is reliable enough to act on and when a clinician should review</strong>, and I test how that guidance changes clinicians’ reliance and decisions.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#brief"><span>The research in 30 seconds</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="arrow-link" href="research/">Step through the research story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="scale" id="scale" data-zone="gray">
+        <figcaption class="scale-head"><span>One AI score, three possible answers</span><span class="scale-hint js-only" aria-hidden="true">Drag the marker</span></figcaption>
+        <div class="scale-readout">
+          <p class="scale-score"><span>AI score</span><output id="scale-value" for="scale-input">0.54</output></p>
+          <p class="scale-verdict"><strong id="scale-verdict">“I don’t know.”</strong><span id="scale-note">Gray zone. The case goes to a clinician for review.</span></p>
+        </div>
+        <div class="scale-track">
+          <div class="scale-band" aria-hidden="true"></div>
+          <svg class="scale-ticks" aria-hidden="true" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="<!--TICKS-MINOR-->" fill="none" stroke="#8a9bb0" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="<!--TICKS-MAJOR-->" fill="none" stroke="#4a6079" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+          <div class="scale-marker" aria-hidden="true"><i></i></div>
+          <input id="scale-input" type="range" min="0" max="1" step="0.01" value="0.54" aria-label="Example AI score" aria-valuetext="0.54, gray zone: clinician review"/>
+        </div>
+        <div class="scale-axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+        <div class="scale-zones" aria-hidden="true"><span class="z-out">Rule out</span><span class="z-gray">Gray zone · clinician review</span><span class="z-in">Rule in</span></div>
+        <p class="scale-caption">Illustrative boundaries. <a href="https://doi.org/10.1038/s41746-026-02450-7" target="_blank" rel="noopener noreferrer">SA-ROC</a> sets them from the reliability clinicians require (<cite>npj Digital Medicine</cite>, 2026).</p>
+      </figure>
+    </div>
+    <div class="hero-foot">
+      <button class="ocean-toggle" type="button" aria-label="Pause network animation" title="Pause network animation" hidden><svg class="ocean-pause-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg><svg class="ocean-play-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m9 5 10 7-10 7Z"/></svg></button>
+      <div class="hero-affiliations" aria-label="Research affiliations">
+        <a class="logo-mgh" href="https://www.massgeneral.org/" target="_blank" rel="noopener noreferrer"><img src="assets/institutions/mgh-horizontal.png" alt="Massachusetts General Hospital, founding member of Mass General Brigham" width="4227" height="477" decoding="async"/></a>
+        <a class="logo-hms" href="https://hms.harvard.edu/" target="_blank" rel="noopener noreferrer"><img src="assets/institutions/harvard-medical-school-horizontal.png" alt="Harvard Medical School" width="1024" height="268" decoding="async"/></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<section class="brief wrap" id="brief" aria-labelledby="brief-title">
+  <h2 class="eyebrow" id="brief-title" data-reveal>In brief</h2>
+  <div class="brief-cols">
+    <article data-reveal style="--d:0">
+      <h3><span class="num">01</span>The problem</h3>
+      <p class="brief-lead">Blind trust in AI erodes judgment. Blanket doubt wastes its help.</p>
+      <p>Accepting AI advice without question invites automation bias and, over time, can wear down the judgment a clinician needs when the model is wrong. Second-guessing everything gives up the benefit. And a model offers no cue: it returns a score for every case, whether or not the evidence supports it.</p>
+      <p>The principle I work from is simple. A model should say when it does not know, so the clinician knows where to look closely.</p>
+    </article>
+    <article data-reveal style="--d:1">
+      <h3><span class="num">02</span>What I have built and tested</h3>
+      <p class="brief-lead">Ways for a model to show its evidence and to say “I don’t know.”</p>
+      <p>I developed SA-ROC, which separates AI scores into rule-out, gray-zone, and rule-in ranges. Between two FDA-cleared cancer-screening algorithms, it showed the one with the higher AUC to be the less safe choice for high-confidence screening (<a href="https://doi.org/10.1038/s41746-026-02450-7" target="_blank" rel="noopener noreferrer"><cite>npj Digital Medicine</cite>, 2026</a>).</p>
+      <p>In a reader study I designed and analyzed, standard AI left radiologists less accurate on uncertain mammograms than reading alone. An “I don’t know” signal restored their accuracy and halved the cases where reader and AI were both wrong (<a href="#pub-01"><cite>BMJ Quality &amp; Safety</cite>, accepted</a>).</p>
+      <p>I also traced bacterial classifications to the Raman spectral features behind them (<a href="https://doi.org/10.1021/acsnano.6c00119" target="_blank" rel="noopener noreferrer"><cite>ACS Nano</cite>, cover article</a>) and co-developed MINERVA, a knowledge graph that ties each microbiome finding to its source (<a href="https://doi.org/10.1093/bib/bbaf472" target="_blank" rel="noopener noreferrer"><cite>Briefings in Bioinformatics</cite>, 2025</a>).</p>
+    </article>
+    <article data-reveal style="--d:2">
+      <h3><span class="num">03</span>What I will lead next</h3>
+      <p class="brief-lead">Clinicians who grow stronger with AI, not more dependent on it.</p>
+      <p>I will take this work toward clinical use in stages: validate reliability criteria in new patient groups, test with clinicians how guidance shapes reliance and judgment, then evaluate with clinical partners whether it improves decisions and follow-up care without excessive review.</p>
+      <p>The cases that challenge both clinicians and AI are where I expect to learn the most. I will re-read them for clues worth teaching and model errors worth fixing, and test whether a large language model can ask for the evidence that would change a decision.</p>
+      <p>My vision for the AI era is medicine that gains the efficiency of AI without paying for it in clinicians’ expertise.</p>
+    </article>
+  </div>
+</section>
+
+<section class="research" id="research" aria-labelledby="research-title">
+  <div class="thesis wrap">
+    <p class="eyebrow" data-reveal>Research question</p>
+    <h2 class="thesis-q" id="research-title" data-scrub>What should determine <em>when and how</em> we trust AI in medicine?</h2>
+    <div class="thesis-row">
+      <div class="thesis-text" data-reveal>
+        <p class="eyebrow">Long-term goal</p>
+        <h3>What stays with the clinician <em>when the AI is switched off?</em></h3>
+        <p>My goal is <strong>safe AI for clinical practice</strong> that helps clinicians recognize errors and strengthen their <strong>independent clinical judgment</strong> over time. In prospective studies, I plan to test how AI advice shapes decisions and whether that judgment holds up with repeated use.</p>
+        <p class="thesis-links"><a class="arrow-link" href="research/">Step through the research story <span aria-hidden="true">→</span></a></p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:judgment-->
+        <figcaption>Conceptual illustration, not measured data. The two paths show how clinical judgment could strengthen or erode with repeated AI use.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <article class="chapter chapter--core wrap" id="safety" aria-labelledby="safety-title">
+    <p class="eyebrow chapter-kicker" data-reveal>Core research program</p>
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-no" aria-hidden="true">01</span>
+      <h3 id="safety-title">Clinical AI safety</h3>
+      <p class="chapter-deck">When should a diagnostic model give an opinion, and when should it leave the case to a clinician?</p>
+    </header>
+    <dl class="ledger ledger--path" data-reveal>
+      <div data-kind="done"><dt>Developed</dt><dd><strong>Define the zones.</strong>SA-ROC turns clinician-defined reliability requirements into safe zones, where an AI score can support ruling disease in or out, and a gray zone that calls for review.</dd><dd class="ledger-links"><a href="https://doi.org/10.1038/s41746-026-02450-7" target="_blank" rel="noopener noreferrer"><cite>npj Digital Medicine</cite>, 2026 <span aria-hidden="true">↗</span></a><a href="https://github.com/MGH-LMIC/SA-ROC" target="_blank" rel="noopener noreferrer">Code &amp; tutorial <span aria-hidden="true">↗</span></a><a href="https://mgriblog.org/project/building-trust-in-artificial-intelligence-for-clinical-decision-making/" target="_blank" rel="noopener noreferrer">Mass General Brigham feature <span aria-hidden="true">↗</span></a><a href="#pub-09" data-film>Research film <span aria-hidden="true">↓</span></a></dd></div>
+      <div data-kind="done"><dt>Reader study</dt><dd><strong>Tell the clinician.</strong>A multireader, multicase study in screening mammography that I designed and analyzed. It tested whether safety-zone guidance helps radiologists catch incorrect AI advice.</dd><dd class="ledger-links"><a href="#findings">Results <span aria-hidden="true">↓</span></a><a href="#pub-01"><cite>BMJ Quality &amp; Safety</cite>, accepted <span aria-hidden="true">↓</span></a><a href="#pub-01" data-film>Research film <span aria-hidden="true">↓</span></a></dd></div>
+      <div data-kind="next"><dt>Planned</dt><dd><strong>Evaluate in care.</strong>Toward clinical implementation: reassess safety zones in new patient groups, then run prospective studies with clinical partners on decisions, follow-up care, and review load.</dd><dd class="ledger-links"><a data-topic-link="Clinical AI" href="#publications">Related publications <span aria-hidden="true">↓</span></a></dd></div>
+    </dl>
+    <div class="spread" data-status="done">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Published method</p>
+        <h4>AI gives a score. <em>What happens next?</em></h4>
+        <p>I developed the <a href="https://doi.org/10.1038/s41746-026-02450-7" target="_blank" rel="noopener noreferrer">Safety-Aware Receiver Operating Characteristic (SA-ROC)</a> framework to show which scores can help rule disease out or in, and which need a clinician’s review.</p>
+        <p>Accuracy alone does not settle this. In a case study of two FDA-cleared cancer-screening algorithms, the model with the statistically higher AUC was the less safe one for high-confidence screening.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:reliability-->
+        <figcaption>On this illustrative scale, 0.54 calls for review. I plan to test whether the same boundaries hold in a different patient population.</figcaption>
+      </figure>
+    </div>
+    <section class="findings" id="findings" aria-labelledby="findings-title">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Reader study · results</p>
+        <h4 id="findings-title">On uncertain cases, radiologists did worse with standard AI than with no AI. <em>An “I don’t know” signal reversed that.</em></h4>
+        <p>Radiologists read screening mammograms three ways: without AI, with a standard AI score, and with the same score plus safety-zone guidance. The model was identical; only what it told the reader changed.</p>
+      </div>
+      <dl class="findings-row" data-reveal>
+        <div><dt>Accuracy on uncertain cases</dt><dd class="f-num"><span>37.5%</span><i aria-hidden="true">→</i><span class="sr-only">to</span><b>50%</b></dd><dd>Standard AI pulled accuracy below unaided reading (50%). Guidance brought it back.</dd></div>
+        <div><dt>Incorrect AI advice corrected</dt><dd class="f-num"><span>0%</span><i aria-hidden="true">→</i><span class="sr-only">to</span><b>25%</b></dd><dd>Told the AI was unsure, radiologists overrode wrong advice they had otherwise followed.</dd></div>
+        <div><dt>Reader and AI both wrong</dt><dd class="f-num"><span>50%</span><i aria-hidden="true">→</i><span class="sr-only">to</span><b>25%</b></dd><dd>The failure most directly linked to patient harm was halved.</dd></div>
+        <div><dt>Sensitivity, all cases</dt><dd class="f-num"><span>80%</span><i aria-hidden="true">→</i><span class="sr-only">to</span><b>90%</b></dd><dd>Up from 60% without AI, with no increase in reading time.</dd></div>
+      </dl>
+      <p class="findings-note" data-reveal>Each pair shows the median across readers with standard AI, then with safety-zone guidance. This was a pilot multireader, multicase study on a public mammography dataset in a simulated reading setting; larger studies in contemporary screening populations are needed. <a href="#pub-01"><cite>BMJ Quality &amp; Safety</cite>, accepted</a>.</p>
+    </section>
+    <div class="spread" data-status="next">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Next study</p>
+        <h4>What can we learn <em>when clinicians and AI both struggle?</em></h4>
+        <p>Even with guidance, reader and AI were both wrong in a quarter of the uncertain cases. I want to review those difficult cases with clinicians to find overlooked clues worth teaching and recurring model errors we can target in training.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:llm-->
+        <figcaption>The same example score, now with the case. I’ll test whether a large language model can ask for a missing comparison and explain how it would help a clinician decide whether a finding is new. Teaching mammogram: National Cancer Institute, public domain.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <div class="ext-intro wrap">
+    <p class="eyebrow" data-reveal>The same question, extended</p>
+    <h3 data-reveal>Knowing when to trust an answer also means seeing <em>what it rests on.</em></h3>
+    <p data-reveal>Two further lines of work ask the safety question of other kinds of evidence: the features a model relies on, and the sources behind a biomedical claim.</p>
+  </div>
+
+  <article class="chapter chapter--ext wrap" id="explainable" aria-labelledby="explainable-title">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-no" aria-hidden="true">02</span>
+      <h3 id="explainable-title">Explainable biomedical AI</h3>
+      <p class="chapter-deck">Which evidence does a model rely on, and does it match what an expert sees?</p>
+    </header>
+    <dl class="ledger" data-reveal>
+      <div data-kind="done"><dt>Developed</dt><dd>Explainable AI that identifies the Raman spectral features supporting bacterial classification and organizes them into interpretable barcodes.</dd><dd class="ledger-links"><a href="https://doi.org/10.1021/acsnano.6c00119" target="_blank" rel="noopener noreferrer"><cite>ACS Nano</cite>, 2026 · cover article <span aria-hidden="true">↗</span></a><a href="https://pubs.acs.org/toc/ancac3/20/18" target="_blank" rel="noopener noreferrer">Journal issue <span aria-hidden="true">↗</span></a></dd></div>
+      <div data-kind="doing"><dt>In progress</dt><dd>Whether Raman spectra can distinguish finer molecular differences, including DNA variants.</dd><dd class="ledger-links"></dd></div>
+      <div data-kind="next"><dt>Longer term</dt><dd>Across images, physiological signals, and spectra: comparing the features a model highlights with those physicians use, and asking which explanations change an interpretation and why.</dd><dd class="ledger-links"><a data-topic-link="Knowledge &amp; discovery" href="#publications">Related publications <span aria-hidden="true">↓</span></a></dd></div>
+    </dl>
+    <div class="spread" data-status="done">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Published work</p>
+        <h4>Which Raman peaks <em>distinguish species?</em></h4>
+        <p>In our <a href="https://doi.org/10.1021/acsnano.6c00119" target="_blank" rel="noopener noreferrer"><cite>ACS Nano</cite> study</a>, we traced bacterial classifications to features in the spectrum and organized those features into a barcode.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:spectrum-->
+        <figcaption>In this schematic, each selected spectral peak maps to one band in the barcode. No measured intensities are shown.</figcaption>
+      </figure>
+    </div>
+    <div class="spread" data-status="next">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Longer-term study</p>
+        <h4>Does seeing the model’s evidence <em>change a physician’s judgment?</em></h4>
+        <p>I plan to ask physicians to mark the evidence behind their first reading of a scan, an ECG, or a spectrum. After seeing what the model highlights, they would explain why they kept or revised their interpretation.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:experiment-->
+        <figcaption>Illustrative markings. In the ECG example, the AI draws attention to a part of the tracing the physician initially left unmarked. Brain MRI: OpenNeuro ds000114, CC0.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="chapter chapter--ext wrap" id="knowledge" aria-labelledby="knowledge-title">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-no" aria-hidden="true">03</span>
+      <h3 id="knowledge-title">Biomedical knowledge graphs</h3>
+      <p class="chapter-deck">Where does a claim come from, and does it apply to this patient?</p>
+    </header>
+    <dl class="ledger" data-reveal>
+      <div data-kind="done"><dt>Co-developed</dt><dd>MINERVA, a large-scale knowledge graph platform that organizes reported relationships between microbes and diseases and links them to supporting source passages.</dd><dd class="ledger-links"><a href="https://doi.org/10.1093/bib/bbaf472" target="_blank" rel="noopener noreferrer"><cite>Briefings in Bioinformatics</cite>, 2025 <span aria-hidden="true">↗</span></a><a href="https://minervabio.org/" target="_blank" rel="noopener noreferrer">MINERVA platform <span aria-hidden="true">↗</span></a></dd></div>
+      <div data-kind="next"><dt>Longer term</dt><dd>Representing the conditions behind guideline recommendations and a patient’s record as linked graphs, to distinguish applicable recommendations from those limited by missing information or conflicting evidence.</dd><dd class="ledger-links"><a data-topic-link="Knowledge &amp; discovery" href="#publications">Related publications <span aria-hidden="true">↓</span></a></dd></div>
+    </dl>
+    <div class="spread" data-status="done">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Published platform</p>
+        <h4>Where did this <em>microbe–disease link</em> come from?</h4>
+        <p>I co-developed <a href="https://minervabio.org/" target="_blank" rel="noopener noreferrer">MINERVA</a>, a <a href="https://doi.org/10.1093/bib/bbaf472" target="_blank" rel="noopener noreferrer">large-scale microbiome knowledge graph</a>. Researchers can follow an association back to the passage where the authors reported it.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:sources-->
+        <figcaption>A reported microbe–disease association can be traced to a passage in its source article.</figcaption>
+      </figure>
+    </div>
+    <div class="spread" data-status="next">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Research direction</p>
+        <h4>Does this guideline <em>apply to this patient?</em></h4>
+        <p>I plan to build one knowledge graph from a clinical guideline and another from a patient’s record. Mapping the two could show which conditions the patient meets, where the evidence conflicts, and what the record leaves unknown.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <!--SVG:patient-->
+        <figcaption>In this example, the MRI and its body site match the guideline. The missing scan date leaves one condition unresolved.</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<!--SECTIONS-->
+
+<section aria-labelledby="contact-title" class="contact wrap" id="contact">
+  <div class="contact-main" data-reveal>
+    <p class="eyebrow" id="contact-title">Contact</p>
+    <h2>For research inquiries and collaboration</h2>
+    <div class="contact-row"><a class="email-link" href="mailto:ytkim@mgh.harvard.edu">ytkim@mgh.harvard.edu</a><button class="js-only" id="copy-email" type="button">Copy email</button></div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+    <div class="contact-id">
+      <p><strong>Young-Tak Kim, PhD</strong><br/>Research Fellow, Radiology<br/>Massachusetts General Hospital · Harvard Medical School</p>
+      <p class="contact-links"><a href="https://scholar.google.co.kr/citations?user=4RyYKDAAAAAJ" rel="noopener noreferrer" target="_blank">Scholar</a><a href="https://orcid.org/0000-0003-3604-6580" rel="noopener noreferrer" target="_blank">ORCID</a><a href="https://www.linkedin.com/in/young-tak-kim/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a class="cv-link" href="assets/Young_Tak_Kim_CV_2026.pdf?v=2edd7788c7" rel="noopener" target="_blank">Curriculum vitae (PDF)</a></p>
+    </div>
+  </div>
+  <div class="contact-photos" data-reveal>
+    <figure class="contact-family">
+      <a aria-label="View family photograph at Boston Public Garden" href="assets/photos/boston-public-garden-family-2026.webp" rel="noopener" target="_blank"><img alt="With my wife and son at Boston Public Garden in fall 2026." decoding="async" loading="lazy" height="1334" src="assets/photos/boston-public-garden-family-2026.webp" width="1000"/></a>
+      <figcaption>With my wife and son at Boston Public Garden · Fall 2026</figcaption>
+    </figure>
+    <figure class="contact-portraits">
+      <div class="contact-swap"><img alt="Julian starting to smile in a blue hanbok." decoding="async" height="600" loading="lazy" src="assets/photos/saebyeok-1.webp" width="480"/><img class="swap-alt" alt="" aria-hidden="true" decoding="async" height="600" loading="lazy" src="assets/photos/saebyeok-3.webp" width="480"/></div>
+      <figcaption>Before you go, a smile from Julian Kim.</figcaption>
+    </figure>
+  </div>
+</section>
+<footer class="foot wrap"><span>Young-Tak Kim · Updated November 2026 · <a href="privacy/">Privacy</a></span><a href="#top">Back to top ↑</a></footer>
+</main>
+<noscript><style>.js-only{display:none!important}</style></noscript>
+</body>
+</html>
