@@ -20,7 +20,7 @@
 <link href="redesign.css?v=20261129" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="network-hero.js?v=1"></script>
-<script defer src="redesign.js?v=20261129"></script>
+<script defer src="redesign.js?v=20261130b"></script>
 <script defer src="analytics.js?v=story-1"></script>
 </head>
 <body>
@@ -50,7 +50,6 @@
         <p>I develop methods that define <strong>when clinical AI is reliable enough to act on and when a clinician should review</strong>, and I test how that guidance changes clinicians’ reliance and decisions.</p>
         <div class="hero-actions">
           <a class="btn" href="#brief"><span>The research in 30 seconds</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-          <a class="arrow-link" href="research/">Step through the research story <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="scale" id="scale" data-zone="gray">
@@ -117,7 +116,6 @@
         <p class="eyebrow">Long-term goal</p>
         <h3>What stays with the clinician <em>when the AI is switched off?</em></h3>
         <p>My goal is <strong>safe AI for clinical practice</strong> that helps clinicians recognize errors and strengthen their <strong>independent clinical judgment</strong> over time. In prospective studies, I plan to test how AI advice shapes decisions and whether that judgment holds up with repeated use.</p>
-        <p class="thesis-links"><a class="arrow-link" href="research/">Step through the research story <span aria-hidden="true">→</span></a></p>
       </div>
       <figure class="fig" data-reveal>
         <!--SVG:judgment-->
@@ -173,6 +171,180 @@
       <figure class="fig" data-reveal>
         <!--SVG:llm-->
         <figcaption>The same example score, now with the case. I’ll test whether a large language model can ask for a missing comparison and explain how it would help a clinician decide whether a finding is new. Teaching mammogram: National Cancer Institute, public domain.</figcaption>
+      </figure>
+    </div>
+    <div class="spread" data-status="next">
+      <div class="spread-text" data-reveal>
+        <p class="status"><i aria-hidden="true"></i>Next study</p>
+        <h4>One score looks safe. <em>Would it stay safe if the image or the population shifted?</em></h4>
+        <p>An AI score is one draw from many plausible reads. Re-scoring the same image a thousand times under small, realistic changes, such as a few degrees of rotation, a slight zoom, or a shift in contrast, turns a single number into a distribution. The zone boundaries are uncertain as well: estimated in a different cohort, they move.</p>
+        <p>I plan to extend SA-ROC to carry both kinds of uncertainty, calling a case safe only when its whole score interval clears the boundaries expected for that population, and to compare this approach with conformal prediction, which offers coverage guarantees.</p>
+      </div>
+      <figure class="fig" data-reveal>
+        <svg class="story-scene" data-scene="tta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="tta-title tta-desc" font-family="Roboto, Arial, sans-serif">
+          <title id="tta-title">Uncertainty in the score and in the zone boundaries</title>
+          <desc id="tta-desc">A single AI read of a teaching mammogram gives 0.25, which looks like a rule-out. The same image is then slightly rotated, zoomed, and changed in contrast a thousand times; 95% of the scores fall between 0.17 and 0.33, centred on the single read. The gray-zone edges also move when they are estimated in three different cohorts. Because the score interval crosses a zone edge, the case goes to review instead of being ruled out. Values are illustrative.</desc>
+          <defs>
+            <clipPath id="tta-clip-10"><rect x="10" y="10" width="76" height="104" rx="2"/></clipPath>
+            <clipPath id="tta-clip-30"><rect x="30" y="10" width="76" height="104" rx="2"/></clipPath>
+            <clipPath id="tta-clip-50"><rect x="50" y="10" width="76" height="104" rx="2"/></clipPath>
+            <filter id="tta-contrast" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.7" intercept="-.22"/><feFuncG type="linear" slope="1.7" intercept="-.22"/><feFuncB type="linear" slope="1.7" intercept="-.22"/></feComponentTransfer></filter>
+          </defs>
+        
+          <!-- Perturbed copies of one image -->
+          <g data-appear="" data-shift-x="40" data-from=".05" data-to=".30">
+            <g transform="rotate(-6 48 62)">
+              <rect x="10" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-10)"><image href="assets/research/nci-mammogram-2553.webp" x="10" y="10" width="75.45" height="104" preserveAspectRatio="xMidYMid meet" filter="url(#tta-contrast)"/></g>
+              <rect x="10" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
+            </g>
+          </g>
+          <g data-appear="" data-shift-x="20" data-from=".02" data-to=".24">
+            <g transform="rotate(4 68 62)">
+              <rect x="30" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-30)"><image href="assets/research/nci-mammogram-2553.webp" x="24" y="2" width="90.5" height="124.8" preserveAspectRatio="xMidYMid meet"/></g>
+              <rect x="30" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
+            </g>
+          </g>
+          <g>
+              <rect x="50" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-50)"><image href="assets/research/nci-mammogram-2553.webp" x="50" y="10" width="75.45" height="104" preserveAspectRatio="xMidYMid meet"/></g>
+              <rect x="50" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
+          </g>
+          <text x="10" y="134" fill="#53687b" font-size="14" font-weight="460" data-appear="" data-from=".12" data-to=".30">Rotate, zoom, contrast</text>
+        
+          <!-- Single read -->
+          <text x="180" y="32" fill="#53687b" font-size="18" font-weight="460">Single read</text>
+          <text x="180" y="72" fill="#40596f" font-size="34" font-weight="460">0.25</text>
+          <text x="266" y="70" fill="#152f50" font-size="25" font-weight="500">Rule out</text>
+          <path d="M262 61H362" fill="none" stroke="#12458f" stroke-width="2" pathLength="1" data-draw="" data-from=".80" data-to=".88"/>
+          <text x="374" y="70" fill="#175aca" font-size="25" font-weight="500" data-appear="" data-shift-x="-8" data-from=".84" data-to=".96">→ Review</text>
+        
+          <g data-appear="" data-from=".40" data-to=".60">
+            <text x="180" y="104" fill="#53687b" font-size="18" font-weight="460">1,000 perturbed reads</text>
+            <text x="180" y="134" fill="#175aca" font-size="25" font-weight="500">0.17 – 0.33</text>
+          </g>
+          <g data-appear="" data-from=".60" data-to=".74">
+            <text x="480" y="160" text-anchor="end" fill="#53687b" font-size="16" font-weight="460">Zone edges in 3 cohorts</text>
+          </g>
+        
+          <!-- Score ruler -->
+          <path d="M25 204H475V228H25Z" fill="#f5f8fb"/>
+          <path d="M169 204H349V228H169Z" fill="#e4eeff"/>
+          <g data-appear="" data-from=".60" data-to=".76">
+            <rect x="151" y="204" width="36.0" height="24" fill="#c9dcf7" fill-opacity=".75"/>
+            <rect x="322" y="204" width="54.0" height="24" fill="#c9dcf7" fill-opacity=".75"/>
+          </g>
+          <path d="M25 204H475M25 228H475" fill="none" stroke="#849bb0" stroke-width="1.28"/>
+          <path d="M25 204V228M475 204V228" fill="none" stroke="#506a84" stroke-width="1.2"/>
+          <g text-anchor="middle" font-size="14" font-weight="460" fill="#405a73">
+            <text x="78" y="221">Rule out</text>
+            <text x="257" y="221" fill="#175aca">Gray zone</text>
+            <text x="427" y="221">Rule in</text>
+          </g>
+          <g fill="#50677e" font-size="15" text-anchor="middle">
+            <text x="25" y="250">0</text>
+            <text x="475" y="250">1</text>
+          </g>
+            <path d="M151 204V228" fill="none" stroke="#175aca" stroke-width="1.4" stroke-linecap="butt" stroke-dasharray="5 3" data-appear="" data-from="0.62" data-to="0.68"/>
+            <path d="M169 204V228" fill="none" stroke="#175aca" stroke-width="1.3" stroke-linecap="butt" stroke-dasharray="none" data-appear="" data-from="0.66" data-to="0.72"/>
+            <path d="M187 205V227" fill="none" stroke="#175aca" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 3.4" data-appear="" data-from="0.70" data-to="0.76"/>
+            <path d="M322 204V228" fill="none" stroke="#175aca" stroke-width="1.4" stroke-linecap="butt" stroke-dasharray="5 3" data-appear="" data-from="0.62" data-to="0.68"/>
+            <path d="M349 204V228" fill="none" stroke="#175aca" stroke-width="1.3" stroke-linecap="butt" stroke-dasharray="none" data-appear="" data-from="0.66" data-to="0.72"/>
+            <path d="M376 205V227" fill="none" stroke="#175aca" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 3.4" data-appear="" data-from="0.70" data-to="0.76"/>
+          <g fill="#175aca" font-size="13" font-weight="500" text-anchor="middle" data-appear="" data-from=".66" data-to=".80">
+            <text x="322" y="196">A</text><text x="349" y="196">B</text><text x="376" y="196">C</text>
+          </g>
+        
+          <!-- Perturbed scores -->
+          <g fill="#175aca" fill-opacity=".72">
+            <circle cx="101.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.240" data-to="0.300"/>
+            <circle cx="137.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.248" data-to="0.308"/>
+            <circle cx="137.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.257" data-to="0.317"/>
+            <circle cx="155.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.266" data-to="0.326"/>
+            <circle cx="110.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.274" data-to="0.334"/>
+            <circle cx="128.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.282" data-to="0.342"/>
+            <circle cx="110.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.291" data-to="0.351"/>
+            <circle cx="164.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.299" data-to="0.359"/>
+            <circle cx="155.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.308" data-to="0.368"/>
+            <circle cx="119.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.317" data-to="0.377"/>
+            <circle cx="155.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.325" data-to="0.385"/>
+            <circle cx="155.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.334" data-to="0.394"/>
+            <circle cx="146.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.342" data-to="0.402"/>
+            <circle cx="128.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.351" data-to="0.411"/>
+            <circle cx="164.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.359" data-to="0.419"/>
+            <circle cx="137.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.367" data-to="0.427"/>
+            <circle cx="137.5" cy="144.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.376" data-to="0.436"/>
+            <circle cx="119.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.385" data-to="0.445"/>
+            <circle cx="128.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.393" data-to="0.453"/>
+            <circle cx="173.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.401" data-to="0.461"/>
+            <circle cx="146.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.410" data-to="0.470"/>
+            <circle cx="128.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.418" data-to="0.478"/>
+            <circle cx="146.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.427" data-to="0.487"/>
+            <circle cx="137.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.435" data-to="0.495"/>
+            <circle cx="128.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.444" data-to="0.504"/>
+            <circle cx="146.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.453" data-to="0.513"/>
+            <circle cx="137.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.461" data-to="0.521"/>
+            <circle cx="128.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.470" data-to="0.530"/>
+            <circle cx="119.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.478" data-to="0.538"/>
+            <circle cx="119.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.487" data-to="0.547"/>
+            <circle cx="119.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.495" data-to="0.555"/>
+            <circle cx="137.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.504" data-to="0.564"/>
+            <circle cx="128.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.512" data-to="0.572"/>
+            <circle cx="155.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.520" data-to="0.580"/>
+            <circle cx="146.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.529" data-to="0.589"/>
+            <circle cx="146.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.538" data-to="0.598"/>
+            <circle cx="110.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.546" data-to="0.606"/>
+            <circle cx="137.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.554" data-to="0.614"/>
+            <circle cx="146.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.563" data-to="0.623"/>
+            <circle cx="164.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.572" data-to="0.632"/>
+          </g>
+          <g fill="#b3bec9" data-appear="" data-from=".86" data-to=".94">
+            <circle cx="101.5" cy="196.0" r="3.2"/>
+            <circle cx="110.5" cy="196.0" r="3.2"/>
+            <circle cx="110.5" cy="188.6" r="3.2"/>
+            <circle cx="110.5" cy="181.2" r="3.2"/>
+            <circle cx="119.5" cy="196.0" r="3.2"/>
+            <circle cx="119.5" cy="188.6" r="3.2"/>
+            <circle cx="119.5" cy="181.2" r="3.2"/>
+            <circle cx="119.5" cy="173.8" r="3.2"/>
+            <circle cx="119.5" cy="166.4" r="3.2"/>
+            <circle cx="128.5" cy="196.0" r="3.2"/>
+            <circle cx="128.5" cy="188.6" r="3.2"/>
+            <circle cx="128.5" cy="181.2" r="3.2"/>
+            <circle cx="128.5" cy="173.8" r="3.2"/>
+            <circle cx="128.5" cy="166.4" r="3.2"/>
+            <circle cx="128.5" cy="159.0" r="3.2"/>
+            <circle cx="128.5" cy="151.6" r="3.2"/>
+            <circle cx="137.5" cy="196.0" r="3.2"/>
+            <circle cx="137.5" cy="188.6" r="3.2"/>
+            <circle cx="137.5" cy="181.2" r="3.2"/>
+            <circle cx="137.5" cy="173.8" r="3.2"/>
+            <circle cx="137.5" cy="166.4" r="3.2"/>
+            <circle cx="137.5" cy="159.0" r="3.2"/>
+            <circle cx="137.5" cy="151.6" r="3.2"/>
+            <circle cx="137.5" cy="144.2" r="3.2"/>
+            <circle cx="146.5" cy="196.0" r="3.2"/>
+            <circle cx="146.5" cy="188.6" r="3.2"/>
+            <circle cx="146.5" cy="181.2" r="3.2"/>
+            <circle cx="146.5" cy="173.8" r="3.2"/>
+            <circle cx="146.5" cy="166.4" r="3.2"/>
+            <circle cx="146.5" cy="159.0" r="3.2"/>
+            <circle cx="146.5" cy="151.6" r="3.2"/>
+          </g>
+        
+          <!-- Horizontal error bar: single read (dot) and 95% range of perturbed reads (bar), aligned with the dots above -->
+          <path d="M101.5 244H173.5" fill="none" stroke="#175aca" stroke-width="2" pathLength="1" data-draw="" data-from=".54" data-to=".66"/>
+          <path d="M101.5 238V250M173.5 238V250" fill="none" stroke="#175aca" stroke-width="2" data-appear="" data-from=".60" data-to=".68"/>
+          <circle cx="137.5" cy="244" r="5.5" fill="#fff" stroke="#152f50" stroke-width="1.6"/>
+          <text x="137.5" y="262" text-anchor="middle" fill="#152f50" font-size="12" font-weight="500">0.25</text>
+        
+          <path d="M9 271H490" fill="none" stroke="#b9cadb"/>
+          <g data-appear="" data-from=".84" data-to=".98">
+            <text x="9" y="296" fill="#12458f" font-size="23" font-weight="500" letter-spacing="-.4">The interval crosses a zone edge: review.</text>
+          </g>
+        </svg>
+        <figcaption>Illustrative values. Each small dot is the AI score for one perturbed copy of the same mammogram; below the scale, the open circle is the single read and the bar spans 95% of the perturbed reads. Reads that stay in the rule-out zone for every cohort turn gray; the blue ones reach the gray zone in at least one. Shaded bands show where the gray-zone edges fall in three cohorts; each cohort keeps the same line style on both edges. Teaching mammogram: National Cancer Institute, public domain.</figcaption>
       </figure>
     </div>
   </article>

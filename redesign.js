@@ -205,6 +205,10 @@
     llm(svg) {
       pulse(svg, 17, 35, 7, '#175aca');
     },
+    tta(svg) {
+      pulse(svg, 137.5, 244, 5, '#152f50');
+      return 4800;
+    },
     spectrum(svg) {
       mark($$('circle[fill="#316aa4"]', svg), 'pop', 0, .12, .014);
       mark($$('circle[fill="#b8d9ee"]', svg), 'appear', .04, .16, .014);
