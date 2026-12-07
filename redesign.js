@@ -234,6 +234,29 @@
     }
   };
   const backOut = t => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
+  function preparePerturbations(svg) {
+    const dots = $$('[data-tta-scores] circle', svg);
+    const start = Math.min(...dots.map(dot => Number(dot.dataset.from)));
+    const end = Math.max(...dots.map(dot => Number(dot.dataset.to)));
+    const rotate = $('[data-perturb="rotate"]', svg);
+    const zoom = $('[data-perturb="zoom"]', svg);
+    const contrast = $('[data-perturb="contrast"]', svg);
+    let previous;
+    return progress => {
+      const t = clamp((progress - start) / (end - start));
+      if (t === previous) return;
+      previous = t;
+      // Ease back to the static thumbnail poses as the last score lands.
+      const phase = Math.PI * t;
+      const envelope = Math.sin(phase);
+      const angle = -3 + 9 * envelope * Math.sin(2 * phase);
+      const scale = 1.08 + .24 * envelope ** 2;
+      const gain = 1.1 + .46 * envelope * Math.sin(3 * phase);
+      rotate.setAttribute('transform', `rotate(${angle.toFixed(3)} 24 36)`);
+      zoom.setAttribute('transform', `translate(24 36) scale(${scale.toFixed(4)}) translate(-24 -36)`);
+      contrast.style.filter = `contrast(${gain.toFixed(4)})`;
+    };
+  }
   const scenes = $$('svg.story-scene').map(svg => {
     const duration = (!reduce.matches && enhance[svg.dataset.scene]?.(svg)) || 3200;
     const parts = $$('[data-from][data-to]', svg).map(node => {
@@ -246,9 +269,11 @@
         path: d.follow ? document.getElementById(d.follow) : null
       };
     });
-    return { svg, parts, duration, played: false, frame: 0 };
+    const updateImages = svg.dataset.scene === 'tta' ? preparePerturbations(svg) : null;
+    return { svg, parts, duration, updateImages, played: false, frame: 0 };
   });
   function drawScene(scene, progress) {
+    scene.updateImages?.(progress);
     for (const part of scene.parts) {
       const t = clamp((progress - part.from) / (part.to - part.from));
       const e = smooth(t);
@@ -271,6 +296,7 @@
     }
   }
   function playScene(scene) {
+    if (reduce.matches) return settle(scene);
     cancelAnimationFrame(scene.frame);
     scene.played = true;
     scene.svg.classList.remove('is-done');
