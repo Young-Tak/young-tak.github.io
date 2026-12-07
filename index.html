@@ -20,7 +20,7 @@
 <link href="redesign.css?v=20261129" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="network-hero.js?v=1"></script>
-<script defer src="redesign.js?v=20261207"></script>
+<script defer src="redesign.js?v=20261207b"></script>
 <script defer src="analytics.js?v=story-1"></script>
 </head>
 <body>
@@ -332,30 +332,35 @@
         <svg class="story-scene" data-scene="tta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="tta-title tta-desc" font-family="Roboto, Arial, sans-serif">
           <title id="tta-title">Uncertainty in the score and in the zone boundaries</title>
           <desc id="tta-desc">A single AI read of a teaching mammogram gives 0.25, which looks like a rule-out. The same image is then slightly rotated, zoomed, and changed in contrast a thousand times; 95% of the scores fall between 0.17 and 0.33, centred on the single read. The gray-zone edges also move when they are estimated in three different cohorts. Because the score interval crosses a zone edge, the case goes to review instead of being ruled out. Values are illustrative.</desc>
-          <!-- The three image transformations share the score dots' timeline. -->
           <defs>
-            <clipPath id="tta-frame"><rect width="48" height="72" rx="2"/></clipPath>
+            <clipPath id="tta-clip-10"><rect x="10" y="10" width="76" height="104" rx="2"/></clipPath>
+            <clipPath id="tta-clip-30"><rect x="30" y="10" width="76" height="104" rx="2"/></clipPath>
+            <clipPath id="tta-clip-50"><rect x="50" y="10" width="76" height="104" rx="2"/></clipPath>
+            <filter id="tta-contrast" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.7" intercept="-.22"/><feFuncG type="linear" slope="1.7" intercept="-.22"/><feFuncB type="linear" slope="1.7" intercept="-.22"/></feComponentTransfer></filter>
           </defs>
-          <g data-appear="" data-from=".02" data-to=".20">
-            <g transform="translate(6 27)" clip-path="url(#tta-frame)">
-              <rect width="48" height="72" fill="#080b10"/>
-              <image data-perturb="rotate" href="assets/research/nci-mammogram-2553.webp" width="48" height="72" preserveAspectRatio="xMidYMid slice" transform="rotate(-3 24 36)"/>
-            </g>
-            <g transform="translate(62 27)" clip-path="url(#tta-frame)">
-              <rect width="48" height="72" fill="#080b10"/>
-              <image data-perturb="zoom" href="assets/research/nci-mammogram-2553.webp" width="48" height="72" preserveAspectRatio="xMidYMid slice" transform="translate(24 36) scale(1.08) translate(-24 -36)"/>
-            </g>
-            <g transform="translate(118 27)" clip-path="url(#tta-frame)">
-              <rect width="48" height="72" fill="#080b10"/>
-              <image data-perturb="contrast" href="assets/research/nci-mammogram-2553.webp" width="48" height="72" preserveAspectRatio="xMidYMid slice" style="filter:contrast(1.1)"/>
-            </g>
-            <g fill="#53687b" font-size="13" font-weight="460" text-anchor="middle">
-              <text x="30" y="117">Rotate</text>
-              <text x="86" y="117">Zoom</text>
-              <text x="142" y="117">Contrast</text>
+
+          <!-- Perturbed copies of one image -->
+          <g data-appear="" data-shift-x="40" data-from=".05" data-to=".30">
+            <g transform="rotate(-6 48 62)">
+              <rect x="10" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-10)"><image data-perturb="rotate" href="assets/research/nci-mammogram-2553.webp" x="10" y="10" width="75.45" height="104" preserveAspectRatio="xMidYMid meet" filter="url(#tta-contrast)"/></g>
+              <rect x="10" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
             </g>
           </g>
-        
+          <g data-appear="" data-shift-x="20" data-from=".02" data-to=".24">
+            <g transform="rotate(4 68 62)">
+              <rect x="30" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-30)"><image data-perturb="zoom" href="assets/research/nci-mammogram-2553.webp" x="24" y="2" width="90.5" height="124.8" preserveAspectRatio="xMidYMid meet"/></g>
+              <rect x="30" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
+            </g>
+          </g>
+          <g>
+              <rect x="50" y="10" width="76" height="104" rx="2" fill="#080b10"/>
+              <g clip-path="url(#tta-clip-50)"><image data-perturb="contrast" href="assets/research/nci-mammogram-2553.webp" x="50" y="10" width="75.45" height="104" preserveAspectRatio="xMidYMid meet"/></g>
+              <rect x="50" y="10" width="76" height="104" rx="2" fill="none" stroke="#849db3" stroke-width="1"/>
+          </g>
+          <text x="10" y="134" fill="#53687b" font-size="14" font-weight="460" data-appear="" data-from=".12" data-to=".30">Rotate, zoom, contrast</text>
+
           <!-- Single read -->
           <text x="180" y="32" fill="#53687b" font-size="18" font-weight="460">Single read</text>
           <text x="180" y="72" fill="#40596f" font-size="34" font-weight="460">0.25</text>
@@ -401,46 +406,46 @@
         
           <!-- Perturbed scores -->
           <g data-tta-scores="" fill="#175aca" fill-opacity=".72">
-            <circle cx="101.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.240" data-to="0.300"/>
-            <circle cx="137.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.248" data-to="0.308"/>
-            <circle cx="137.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.257" data-to="0.317"/>
-            <circle cx="155.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.266" data-to="0.326"/>
-            <circle cx="110.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.274" data-to="0.334"/>
-            <circle cx="128.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.282" data-to="0.342"/>
-            <circle cx="110.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.291" data-to="0.351"/>
-            <circle cx="164.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.299" data-to="0.359"/>
-            <circle cx="155.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.308" data-to="0.368"/>
-            <circle cx="119.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.317" data-to="0.377"/>
-            <circle cx="155.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.325" data-to="0.385"/>
-            <circle cx="155.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.334" data-to="0.394"/>
-            <circle cx="146.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.342" data-to="0.402"/>
-            <circle cx="128.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.351" data-to="0.411"/>
-            <circle cx="164.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.359" data-to="0.419"/>
-            <circle cx="137.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.367" data-to="0.427"/>
-            <circle cx="137.5" cy="144.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.376" data-to="0.436"/>
-            <circle cx="119.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.385" data-to="0.445"/>
-            <circle cx="128.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.393" data-to="0.453"/>
-            <circle cx="173.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.401" data-to="0.461"/>
-            <circle cx="146.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.410" data-to="0.470"/>
-            <circle cx="128.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.418" data-to="0.478"/>
-            <circle cx="146.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.427" data-to="0.487"/>
-            <circle cx="137.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.435" data-to="0.495"/>
-            <circle cx="128.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.444" data-to="0.504"/>
-            <circle cx="146.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.453" data-to="0.513"/>
-            <circle cx="137.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.461" data-to="0.521"/>
-            <circle cx="128.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.470" data-to="0.530"/>
-            <circle cx="119.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.478" data-to="0.538"/>
-            <circle cx="119.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.487" data-to="0.547"/>
-            <circle cx="119.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.495" data-to="0.555"/>
-            <circle cx="137.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.504" data-to="0.564"/>
-            <circle cx="128.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.512" data-to="0.572"/>
-            <circle cx="155.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.520" data-to="0.580"/>
-            <circle cx="146.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.529" data-to="0.589"/>
-            <circle cx="146.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.538" data-to="0.598"/>
-            <circle cx="110.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.546" data-to="0.606"/>
-            <circle cx="137.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.554" data-to="0.614"/>
-            <circle cx="146.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.563" data-to="0.623"/>
-            <circle cx="164.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.572" data-to="0.632"/>
+            <circle cx="101.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.300" data-to="0.360"/>
+            <circle cx="137.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.308" data-to="0.368"/>
+            <circle cx="137.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.317" data-to="0.377"/>
+            <circle cx="155.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.326" data-to="0.386"/>
+            <circle cx="110.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.334" data-to="0.394"/>
+            <circle cx="128.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.342" data-to="0.402"/>
+            <circle cx="110.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.351" data-to="0.411"/>
+            <circle cx="164.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.359" data-to="0.419"/>
+            <circle cx="155.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.368" data-to="0.428"/>
+            <circle cx="119.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.377" data-to="0.437"/>
+            <circle cx="155.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.385" data-to="0.445"/>
+            <circle cx="155.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.394" data-to="0.454"/>
+            <circle cx="146.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.402" data-to="0.462"/>
+            <circle cx="128.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.411" data-to="0.471"/>
+            <circle cx="164.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.419" data-to="0.479"/>
+            <circle cx="137.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.427" data-to="0.487"/>
+            <circle cx="137.5" cy="144.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.436" data-to="0.496"/>
+            <circle cx="119.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.445" data-to="0.505"/>
+            <circle cx="128.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.453" data-to="0.513"/>
+            <circle cx="173.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.461" data-to="0.521"/>
+            <circle cx="146.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.470" data-to="0.530"/>
+            <circle cx="128.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.478" data-to="0.538"/>
+            <circle cx="146.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.487" data-to="0.547"/>
+            <circle cx="137.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.495" data-to="0.555"/>
+            <circle cx="128.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.504" data-to="0.564"/>
+            <circle cx="146.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.513" data-to="0.573"/>
+            <circle cx="137.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.521" data-to="0.581"/>
+            <circle cx="128.5" cy="151.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.530" data-to="0.590"/>
+            <circle cx="119.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.538" data-to="0.598"/>
+            <circle cx="119.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.547" data-to="0.607"/>
+            <circle cx="119.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.555" data-to="0.615"/>
+            <circle cx="137.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.564" data-to="0.624"/>
+            <circle cx="128.5" cy="173.8" r="3.2" data-appear="" data-shift-y="-14" data-from="0.572" data-to="0.632"/>
+            <circle cx="155.5" cy="188.6" r="3.2" data-appear="" data-shift-y="-14" data-from="0.580" data-to="0.640"/>
+            <circle cx="146.5" cy="159.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.589" data-to="0.649"/>
+            <circle cx="146.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.598" data-to="0.658"/>
+            <circle cx="110.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.606" data-to="0.666"/>
+            <circle cx="137.5" cy="166.4" r="3.2" data-appear="" data-shift-y="-14" data-from="0.614" data-to="0.674"/>
+            <circle cx="146.5" cy="196.0" r="3.2" data-appear="" data-shift-y="-14" data-from="0.623" data-to="0.683"/>
+            <circle cx="164.5" cy="181.2" r="3.2" data-appear="" data-shift-y="-14" data-from="0.632" data-to="0.692"/>
           </g>
           <g fill="#b3bec9" data-appear="" data-from=".86" data-to=".94">
             <circle cx="101.5" cy="196.0" r="3.2"/>
