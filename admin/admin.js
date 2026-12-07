@@ -116,7 +116,10 @@
   function clearReport() {
     report = null;
     ['total-pageviews','total-sessions','total-interactions'].forEach(id => { el(id).textContent = '—'; });
-    ['daily-table','recent-table','countries-list','sources-list','referrers-list','devices-list','browsers-list','events-list'].forEach(id => el(id).replaceChildren());
+    ['daily-table','recent-table','sources-list','referrers-list','devices-list','browsers-list','events-list'].forEach(id => el(id).replaceChildren());
+    window.AdminGeography?.clear();
+    el('geography-content').replaceChildren();
+    el('recent-country').replaceChildren(new Option('전체 국가', ''));
     el('untagged-count').textContent = '';
     el('daily-chart').replaceChildren();
     el('range-description').textContent = '데이터를 불러오는 중입니다.';
@@ -246,9 +249,12 @@
     svgNode('desc',{id:'chart-description'},days.length ? `${dateUTC(days[0].date)}부터 ${dateUTC(days[days.length-1].date)}까지 일별 ${metricNames[metric]}입니다. 정확한 수치는 아래 일별 숫자 표에서 확인할 수 있습니다.` : '선택한 기간에 수집된 기록이 없습니다.');
     const noActivity = !days.length || total === 0;
     el('chart-empty').hidden = !noActivity;
-    svg.hidden = noActivity;
+    svg.toggleAttribute('hidden', noActivity);
     if (noActivity) return;
-    const left=45, right=940, top=20, bottom=222;
+    const width = Math.min(960, Math.max(230, svg.clientWidth));
+    const height = width < 520 ? 185 : 260;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    const left=45, right=width-14, top=20, bottom=height-38;
     const maximum = Math.max(4, Math.ceil(Math.max(...days.map(day=>day[metric])) / 4) * 4);
     for (let step=0;step<=4;step++) {
       const value=maximum*step/4, y=bottom-(bottom-top)*step/4;
@@ -265,6 +271,39 @@
     const ticks = [...new Set([0,Math.round((days.length-1)/3),Math.round((days.length-1)*2/3),days.length-1])];
     ticks.forEach(index => svgNode('text',{x:points[index][0],y:bottom+27,'text-anchor':index===0?'start':index===days.length-1?'end':'middle',class:'chart-axis'},dateUTC(days[index].date).slice(5)));
   }
+  function recentCountryCode(value) {
+    const code = value.trim().toUpperCase();
+    return /^[A-Z]{2}$/.test(code) && code !== 'XX' && code !== 'ZZ' ? code : 'unknown';
+  }
+  function updateRecentCountries() {
+    const select = el('recent-country');
+    const previous = select.value;
+    const codes = new Set(report.recent.map(item => recentCountryCode(item.country)));
+    const options = [...codes].map(code => new Option(readableName(code, 'countries'), code));
+    options.sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+    select.replaceChildren(new Option('전체 국가', ''), ...options);
+    select.value = codes.has(previous) ? previous : '';
+    select.disabled = !codes.size;
+  }
+  function renderRecent() {
+    if (!report) return;
+    const code = el('recent-country').value;
+    const rows = report.recent.filter(item => !code || recentCountryCode(item.country) === code);
+    const table = el('recent-table');
+    table.replaceChildren();
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      const country = readableName(recentCountryCode(item.country), 'countries');
+      const cells = [timestampUTC(item.at), eventNames[item.type] || item.type, eventTarget(item.type, item.label),
+        country, readableName(item.device, 'devices'), readableName(item.browser), readableName(item.utmSource, 'sources'), readableName(item.referrer)];
+      cells.forEach((value, index) => addCell(row, value, index === 2 ? 'event-target' : ''));
+      table.append(row);
+    });
+    el('recent-count').textContent = code
+      ? `최근 ${formatCount(report.recent.length)}건 중 ${readableName(code, 'countries')} ${formatCount(rows.length)}건`
+      : `최근 ${formatCount(rows.length)}건 · 최대 100건`;
+    el('recent-empty').hidden = rows.length > 0;
+  }
   function renderReport() {
     for (const metric of ['pageviews','sessions','interactions']) el('total-' + metric).textContent = formatCount(report.summary[metric]);
     el('range-description').textContent = `${dateUTC(report.range.from)} — ${dateUTC(report.range.to)} · 최근 ${report.range.days}일 · UTC`;
@@ -276,17 +315,15 @@
       ['pageviews','sessions','interactions'].forEach(metric=>addCell(row,formatCount(day[metric]),'number'));el('daily-table').append(row);
     });
     renderChart();
-    ['countries','sources','referrers','devices','browsers','events'].forEach(renderRanks);
+    if (window.AdminGeography) {
+      window.AdminGeography.render(report.countries, {totalRecords: report.summary.pageviews});
+    } else {
+      el('geography-content').textContent = '국가별 조회 화면을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    }
+    ['sources','referrers','devices','browsers','events'].forEach(renderRanks);
     el('untagged-count').textContent = `UTM 태그 없는 조회 ${formatCount(report.sources.find(source=>!source.name)?.count || 0)}건`;
-    el('recent-table').replaceChildren();
-    report.recent.forEach(item => {
-      const row=document.createElement('tr');
-      const country=readableName(item.country,'countries');
-      [timestampUTC(item.at),eventNames[item.type]||item.type,eventTarget(item.type,item.label),country,readableName(item.device,'devices'),readableName(item.browser),readableName(item.utmSource,'sources'),readableName(item.referrer)].forEach((value,index)=>addCell(row,value,index===2?'event-target':''));
-      el('recent-table').append(row);
-    });
-    el('recent-count').textContent = `${report.recent.length}건 표시 · 최근 최대 100건`;
-    el('recent-empty').hidden = report.recent.length!==0;
+    updateRecentCountries();
+    renderRecent();
     el('collection-start').textContent = report.collection.startedAt ? `수집 시작: ${timestampUTC(report.collection.startedAt)} UTC · 수집 이전의 방문은 포함되지 않습니다.` : '아직 수집된 방문 기록이 없습니다. 수집 이전의 방문은 집계할 수 없습니다.';
     el('geo-note').textContent = report.collection.countryAvailable
       ? '접속 국가는 호스팅에서 제공하는 정보를 사용합니다. 확인할 수 없는 기록은 ‘알 수 없음’으로 표시됩니다.'
@@ -344,6 +381,15 @@
   document.querySelectorAll('[data-days]').forEach(button=>button.addEventListener('click',()=>loadReport(Number(button.dataset.days))));
   el('refresh').addEventListener('click',()=>loadReport(requestedDays));
   el('chart-metric').addEventListener('change',renderChart);
+  let chartSectionWidth = 0;
+  const chartResize = new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (width === chartSectionWidth) return;
+    chartSectionWidth = width;
+    if (width && report) renderChart();
+  });
+  chartResize.observe(el('daily-chart').parentElement);
+  el('recent-country').addEventListener('change',renderRecent);
   el('owner-optout').addEventListener('change',()=>{
     const saved=writeOptOut(el('owner-optout').checked);
     el('optout-note').textContent=saved?(el('owner-optout').checked?'이 브라우저의 이후 홈페이지 방문은 통계에서 제외됩니다.':'이 브라우저의 이후 홈페이지 방문을 집계할 수 있습니다. DNT·GPC 설정은 계속 적용됩니다.'):'브라우저가 설정을 저장하지 못했습니다.';
