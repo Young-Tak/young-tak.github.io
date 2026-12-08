@@ -177,10 +177,6 @@
     n.dataset.from = (from + i * step).toFixed(3);
     n.dataset.to = (to + i * step).toFixed(3);
   });
-  const remap = (svg, offset, k) => $$('[data-from][data-to]', svg).forEach(n => {
-    n.dataset.from = (offset + Number(n.dataset.from) * k).toFixed(3);
-    n.dataset.to = (offset + Number(n.dataset.to) * k).toFixed(3);
-  });
   const pulse = (svg, x, y, r, color, delay = 0) => {
     const c = document.createElementNS(SVG_NS, 'circle');
     c.setAttribute('class', 'fx-pulse');
@@ -222,10 +218,6 @@
       mark($$('path[stroke="#536b80"]', svg), 'draw', 0, .32, .04);
     },
     sources(svg) {
-      remap(svg, .3, .7);
-      mark($$('path[stroke="#a9bdd1"]', svg), 'draw', 0, .11, .006);
-      mark($$('circle[fill="#6989ac"], circle[fill="#9eb6ce"]', svg).sort(byX), 'pop', .03, .12, .011);
-      mark($$('path[stroke="#b5c8dd"]', svg), 'draw', .08, .22, .014);
       pulse(svg, 185, 181, 9, '#175aca');
       return 4400;
     },

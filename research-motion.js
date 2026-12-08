@@ -62,14 +62,18 @@
   let exitAnimation;
 
   function draw(progress, slide = slides[active]) {
+    const tracingSource = slide.line.dataset.scene === 'sources';
     for (const part of slide.parts) {
       const {node, from, to} = part;
       const t = Math.max(0, Math.min(1, (progress - from) / (to - from)));
       if (t === part.lastValue) continue;
       part.lastValue = t;
       const eased = t * t * (3 - 2 * t);
-      if (part.draw) node.style.strokeDashoffset = String(1 - eased);
-      if (part.appear) node.style.opacity = String(.12 + .88 * eased);
+      if (part.draw) {
+        node.style.strokeDashoffset = String(1 - eased);
+        if (tracingSource) node.style.visibility = t === 0 ? 'hidden' : '';
+      }
+      if (part.appear) node.style.opacity = String(tracingSource ? eased : .12 + .88 * eased);
       if (part.path) {
         part.length ??= part.path.getTotalLength();
         const point = part.path.getPointAtLength(eased * part.length);
