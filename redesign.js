@@ -225,6 +225,9 @@
       remap(svg, .3, .7);
       mark($$('path[stroke="#a9bdd1"]', svg), 'draw', 0, .11, .006);
       mark($$('circle[fill="#6989ac"], circle[fill="#9eb6ce"]', svg).sort(byX), 'pop', .03, .12, .011);
+      mark($$('path[stroke="#b5c8dd"]', svg), 'draw', .08, .22, .014);
+      // Draw the excerpt on the same two beats as the body rows immediately above and below it.
+      mark($$('#plate-sources-passage-lines path', svg), 'draw', .15, .29, .014);
       pulse(svg, 185, 181, 9, '#175aca');
       return 4400;
     },
