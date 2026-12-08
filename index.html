@@ -184,12 +184,6 @@
         <svg class="story-scene" data-scene="reliability" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310" role="img" aria-labelledby="story-reliability-title story-reliability-desc" font-family="Roboto, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
   <title id="story-reliability-title">Three AI scores on one clinical decision scale</title>
   <desc id="story-reliability-desc">The example scores 0.12, 0.54, and 0.88 appear above a ruler from zero to one. The low score is in the rule-out range and the high score is in the rule-in range. A blue marker lands at 0.54 in the shaded gray zone, which calls for clinician review. The boundaries are illustrative.</desc>
-  <defs>
-    <pattern id="score-ruler-minor-ticks" x="25" y="134" width="9" height="43" patternUnits="userSpaceOnUse">
-      <path d="M.7 43v-8" fill="none" stroke="#8498ad" stroke-width="1.1"/>
-    </pattern>
-  </defs>
-
   <text x="17" y="28" fill="#152f50" font-size="20" font-weight="500">Example AI scores</text>
   <path d="M17 43H483" fill="none" stroke="#dce6f1"/>
 
@@ -199,7 +193,17 @@
     <path d="M160 134H349V177H160Z" fill="#e4eeff"/>
     <path d="M25 134H475M25 177H475" fill="none" stroke="#849bb0" stroke-width="1.28"/>
     <path d="M160 134H349" fill="none" stroke="#9cb8de" stroke-width="1.28"/>
-    <rect x="25" y="134" width="450" height="43" fill="url(#score-ruler-minor-ticks)"/>
+    <path fill="none" stroke="#8498ad" stroke-width="1.1"
+      d="M34 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M79 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M124 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M169 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M214 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M259 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M304 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M349 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M394 177v-8m9 8v-8m9 8v-8m9 8v-8
+         M439 177v-8m9 8v-8m9 8v-8m9 8v-8"/>
     <path d="M25 134v43m45-16v16m45-16v16m45-16v16m45-16v16m45-22v22m45-16v16m45-16v16m45-16v16m45-16v16m45-43v43" fill="none" stroke="#506a84" stroke-width="1.41"/>
     <path d="M160 134V177m189-43v43" fill="none" stroke="#a4b8cf" stroke-width="1.24"/>
   </g>
