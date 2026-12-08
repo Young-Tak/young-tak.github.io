@@ -177,14 +177,14 @@
     n.dataset.from = (from + i * step).toFixed(3);
     n.dataset.to = (to + i * step).toFixed(3);
   });
-  const pulse = (svg, x, y, r, color, delay = 0) => {
+  const pulse = (svg, x, y, r, color, delay = 0, before = null) => {
     const c = document.createElementNS(SVG_NS, 'circle');
     c.setAttribute('class', 'fx-pulse');
     c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
     c.setAttribute('fill', 'none'); c.setAttribute('stroke', color); c.setAttribute('stroke-width', '1.1');
     c.setAttribute('aria-hidden', 'true');
     c.style.animationDelay = delay + 's';
-    svg.append(c);
+    svg.insertBefore(c, before);
   };
   const byX = (a, b) => Number(a.getAttribute('cx') ?? a.getAttribute('x')) - Number(b.getAttribute('cx') ?? b.getAttribute('x'));
   const enhance = {
@@ -228,7 +228,7 @@
         node.setAttribute('data-pop', '');
         node.classList.add('fx-pop');
       }
-      pulse(svg, 185, 181, 9, '#175aca');
+      pulse(svg, 185, 181, 9, '#175aca', 0, $('#plate-sources-association', svg));
       return 4400;
     },
     patient(svg) {
