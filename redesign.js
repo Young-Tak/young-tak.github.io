@@ -218,6 +218,16 @@
       mark($$('path[stroke="#536b80"]', svg), 'draw', 0, .32, .04);
     },
     sources(svg) {
+      // The story sets the timing; the homepage keeps its original line draws and node pops.
+      for (const line of $$('path[stroke="#a9bdd1"], path[stroke="#b5c8dd"]', svg)) {
+        line.removeAttribute('data-appear');
+        line.setAttribute('data-draw', '');
+        line.setAttribute('pathLength', '1');
+      }
+      for (const node of $$('circle[fill="#6989ac"], circle[fill="#9eb6ce"]', svg)) {
+        node.setAttribute('data-pop', '');
+        node.classList.add('fx-pop');
+      }
       pulse(svg, 185, 181, 9, '#175aca');
       return 4400;
     },
