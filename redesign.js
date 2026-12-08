@@ -177,14 +177,18 @@
     n.dataset.from = (from + i * step).toFixed(3);
     n.dataset.to = (to + i * step).toFixed(3);
   });
-  const pulse = (svg, x, y, r, color, delay = 0, before = null) => {
+  const remap = (svg, offset, k) => $$('[data-from][data-to]', svg).forEach(n => {
+    n.dataset.from = (offset + Number(n.dataset.from) * k).toFixed(3);
+    n.dataset.to = (offset + Number(n.dataset.to) * k).toFixed(3);
+  });
+  const pulse = (svg, x, y, r, color, delay = 0) => {
     const c = document.createElementNS(SVG_NS, 'circle');
     c.setAttribute('class', 'fx-pulse');
     c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
     c.setAttribute('fill', 'none'); c.setAttribute('stroke', color); c.setAttribute('stroke-width', '1.1');
     c.setAttribute('aria-hidden', 'true');
     c.style.animationDelay = delay + 's';
-    svg.insertBefore(c, before);
+    svg.append(c);
   };
   const byX = (a, b) => Number(a.getAttribute('cx') ?? a.getAttribute('x')) - Number(b.getAttribute('cx') ?? b.getAttribute('x'));
   const enhance = {
@@ -218,17 +222,11 @@
       mark($$('path[stroke="#536b80"]', svg), 'draw', 0, .32, .04);
     },
     sources(svg) {
-      // The story sets the timing; the homepage keeps its original line draws and node pops.
-      for (const line of $$('path[stroke="#a9bdd1"], path[stroke="#b5c8dd"]', svg)) {
-        line.removeAttribute('data-appear');
-        line.setAttribute('data-draw', '');
-        line.setAttribute('pathLength', '1');
-      }
-      for (const node of $$('circle[fill="#6989ac"], circle[fill="#9eb6ce"]', svg)) {
-        node.setAttribute('data-pop', '');
-        node.classList.add('fx-pop');
-      }
-      pulse(svg, 185, 181, 9, '#175aca', 0, $('#plate-sources-association', svg));
+      remap(svg, .3, .7);
+      mark($$('path[stroke="#a9bdd1"]', svg), 'draw', 0, .11, .006);
+      mark($$('circle[fill="#6989ac"], circle[fill="#9eb6ce"]', svg).sort(byX), 'pop', .03, .12, .011);
+      mark($$('path[stroke="#b5c8dd"]', svg), 'draw', .08, .22, .014);
+      pulse(svg, 185, 181, 9, '#175aca');
       return 4400;
     },
     patient(svg) {
