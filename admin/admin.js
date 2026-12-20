@@ -80,10 +80,30 @@
     const d = new Date(value);
     return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : '—';
   };
-  const timestampUTC = value => {
-    const d = new Date(value);
-    return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 19).replace('T', ' ') : '—';
-  };
+  // Convert each instant separately so Boston's repeated fall hour stays unambiguous.
+  const clocks = [
+    {label:'보스턴', timeZone:'America/New_York'},
+    {label:'한국', timeZone:'Asia/Seoul', abbreviation:'KST'}
+  ].map(clock => ({
+    ...clock,
+    formatter: new Intl.DateTimeFormat('en-US', {
+      timeZone:clock.timeZone, timeZoneName:'short', hourCycle:'h23',
+      year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit'
+    })
+  }));
+  function localTimes(value) {
+    const instant = new Date(value);
+    return clocks.map(({label, formatter, abbreviation}) => {
+      if (!Number.isFinite(instant.getTime())) return {label, date:'', time:'—'};
+      const p = Object.fromEntries(formatter.formatToParts(instant).map(part => [part.type, part.value]));
+      return {label, date:`${p.year}-${p.month}-${p.day}`,
+        time:`${p.hour}:${p.minute}:${p.second} ${abbreviation || p.timeZoneName}`};
+    });
+  }
+  function timeSummary(value) {
+    return localTimes(value).map(({label, date, time}) => [label, date, time].join('\u00a0')).join(' · ');
+  }
   function readableName(value, category = '') {
     const name = text(value).trim();
     if (category === 'sources') return name ? (sourceNames[name] || name) : 'UTM 태그 없음';
@@ -123,7 +143,7 @@
     el('untagged-count').textContent = '';
     el('daily-chart').replaceChildren();
     el('range-description').textContent = '데이터를 불러오는 중입니다.';
-    el('updated-at').textContent = '모든 날짜와 시간은 UTC 기준입니다.';
+    el('updated-at').textContent = '';
     el('recent-count').textContent = '최대 100건';
     el('collection-start').textContent = '수집 시작일 확인 중';
     el('geo-note').textContent = '접속 국가는 호스팅에서 제공하는 정보를 사용합니다.';
@@ -294,9 +314,20 @@
     rows.forEach(item => {
       const row = document.createElement('tr');
       const country = readableName(recentCountryCode(item.country), 'countries');
-      const cells = [timestampUTC(item.at), eventNames[item.type] || item.type, eventTarget(item.type, item.label),
-        country, readableName(item.device, 'devices'), readableName(item.browser), readableName(item.utmSource, 'sources'), readableName(item.referrer)];
-      cells.forEach((value, index) => addCell(row, value, index === 2 ? 'event-target' : ''));
+      localTimes(item.at).forEach(({date, time}) => {
+        const cell = row.insertCell();
+        cell.className = 'visit-time';
+        if (date) {
+          const day = document.createElement('span');
+          day.textContent = date + ' ';
+          cell.append(day);
+        }
+        cell.append(time);
+      });
+      addCell(row, eventNames[item.type] || item.type);
+      addCell(row, eventTarget(item.type, item.label), 'event-target');
+      [country, readableName(item.device, 'devices'), readableName(item.browser),
+        readableName(item.utmSource, 'sources'), readableName(item.referrer)].forEach(value => addCell(row, value));
       table.append(row);
     });
     el('recent-count').textContent = code
@@ -307,7 +338,7 @@
   function renderReport() {
     for (const metric of ['pageviews','sessions','interactions']) el('total-' + metric).textContent = formatCount(report.summary[metric]);
     el('range-description').textContent = `${dateUTC(report.range.from)} — ${dateUTC(report.range.to)} · 최근 ${report.range.days}일 · UTC`;
-    el('updated-at').textContent = `불러온 시각 ${timestampUTC(new Date())} UTC`;
+    el('updated-at').textContent = `불러온 시각 · ${timeSummary(new Date())}`;
     document.querySelectorAll('[data-days]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.days)===report.range.days)));
     el('daily-table').replaceChildren();
     report.daily.forEach(day => {
@@ -324,7 +355,7 @@
     el('untagged-count').textContent = `UTM 태그 없는 조회 ${formatCount(report.sources.find(source=>!source.name)?.count || 0)}건`;
     updateRecentCountries();
     renderRecent();
-    el('collection-start').textContent = report.collection.startedAt ? `수집 시작: ${timestampUTC(report.collection.startedAt)} UTC · 수집 이전의 방문은 포함되지 않습니다.` : '아직 수집된 방문 기록이 없습니다. 수집 이전의 방문은 집계할 수 없습니다.';
+    el('collection-start').textContent = report.collection.startedAt ? `수집 시작 · ${timeSummary(report.collection.startedAt)}` : '아직 수집된 방문 기록이 없습니다. 수집 이전의 방문은 집계할 수 없습니다.';
     el('geo-note').textContent = report.collection.countryAvailable
       ? '접속 국가는 호스팅에서 제공하는 정보를 사용합니다. 확인할 수 없는 기록은 ‘알 수 없음’으로 표시됩니다.'
       : '선택한 기간에 확인 가능한 국가 정보가 없습니다. 과거 기록의 위치를 추정해서 채우지 않습니다.';

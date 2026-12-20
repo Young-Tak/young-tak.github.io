@@ -10,10 +10,10 @@
   <title>방문 통계 — Young-Tak Kim</title>
   <link rel="icon" href="../assets/favicon.svg?v=20261207-geo" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/fonts/roboto.css?v=20261207-geo">
-  <link rel="stylesheet" href="admin.css?v=20261207-geo">
+  <link rel="stylesheet" href="admin.css?v=local-times-1">
   <link rel="stylesheet" href="geography.css?v=20261207-geo">
   <script src="geography.js?v=20261207-geo" defer></script>
-  <script src="admin.js?v=20261207-geo" defer></script>
+  <script src="admin.js?v=local-times-1" defer></script>
 </head>
 <body class="admin-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -71,7 +71,7 @@
             <button type="button" data-days="90" aria-pressed="false">90일</button>
           </div>
         </div>
-        <p id="updated-at" class="subtle">모든 날짜와 시간은 UTC 기준입니다.</p>
+        <p id="updated-at" class="subtle"></p>
       </div>
       <p id="dashboard-message" class="status-message" role="status" aria-live="polite"></p>
       <div class="summary-metrics" role="group" aria-label="기간 합계">
@@ -93,7 +93,7 @@
 
       <section class="chart-section" aria-labelledby="daily-heading">
         <div class="section-heading">
-          <div><h2 id="daily-heading">일별 추이</h2><p class="subtle">하루 단위로 집계한 이용 현황입니다.</p></div>
+          <div><h2 id="daily-heading">일별 추이</h2><p class="subtle">UTC 기준으로 하루 단위로 집계합니다.</p></div>
           <label class="filter-control" for="chart-metric">지표
             <select id="chart-metric"><option value="pageviews">페이지 조회</option><option value="sessions">세션</option><option value="interactions">상호작용</option></select>
           </label>
@@ -146,8 +146,8 @@
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="최근 이용 기록 표, 가로 스크롤 가능">
           <table class="recent-table">
-            <caption class="sr-only">최근 홈페이지 이용 기록, 모든 시간 UTC</caption>
-            <thead><tr><th scope="col">시간 · UTC</th><th scope="col">종류</th><th scope="col">대상</th><th scope="col">국가</th><th scope="col">기기</th><th scope="col">브라우저</th><th scope="col">공유 링크</th><th scope="col">이전 사이트</th></tr></thead>
+            <caption class="sr-only">최근 홈페이지 이용 기록, 보스턴과 한국 현지 시각</caption>
+            <thead><tr><th scope="col">보스턴 시간</th><th scope="col">한국 시간</th><th scope="col">종류</th><th scope="col">대상</th><th scope="col">국가</th><th scope="col">기기</th><th scope="col">브라우저</th><th scope="col">공유 링크</th><th scope="col">이전 사이트</th></tr></thead>
             <tbody id="recent-table"></tbody>
           </table>
         </div>
